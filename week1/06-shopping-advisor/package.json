@@ -1,0 +1,20 @@
+{
+  "name": "06-shopping-advisor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Assignment 06 — AI Shopping Advisor and Market Comparison Agent (Internal + External Tools)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "@langchain/google": "^0.2.18",
+    "@langchain/tavily": "^1.2.1",
+    "@week1/shared": "*",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.10",
+    "zod": "^4.6.7"
+  }
+}
