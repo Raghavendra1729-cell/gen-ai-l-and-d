@@ -1,0 +1,12 @@
+{
+  "name": "@week1/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./env": "./src/env.js",
+    "./extractText": "./src/extractText.js",
+    "./http": "./src/http.js",
+    "./prompt": "./src/prompt.js"
+  }
+}

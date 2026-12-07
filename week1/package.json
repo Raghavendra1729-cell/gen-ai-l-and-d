@@ -1,0 +1,38 @@
+{
+  "name": "genai-week-1-assignments",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AI Engineering Week 1 Assignments (01-06): Gemini SDK, LangChain, Tavily, Custom Tools, and Multi-Tool Agents",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "shared",
+    "01-customer-support",
+    "02-interview-evaluator",
+    "03-career-research",
+    "04-university-helpdesk",
+    "05-expense-assistant",
+    "06-shopping-advisor"
+  ],
+  "scripts": {
+    "start:01": "node 01-customer-support/src/server.js",
+    "start:02": "node 02-interview-evaluator/src/server.js",
+    "start:03": "node 03-career-research/src/server.js",
+    "start:04": "node 04-university-helpdesk/src/server.js",
+    "start:05": "node 05-expense-assistant/src/server.js",
+    "start:06": "node 06-shopping-advisor/src/server.js",
+    "test": "node --test tests/*.test.js",
+    "test:live": "node scripts/run-live-tests.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "@langchain/google": "^0.2.18",
+    "@langchain/tavily": "^1.2.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "langchain": "^1.6.10",
+    "zod": "^4.6.7"
+  }
+}
