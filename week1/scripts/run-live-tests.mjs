@@ -21,7 +21,7 @@ const SUITES = [
     id: "01",
     name: "01-customer-support",
     entry: "01-customer-support/src/server.js",
-    port: 3101,
+    port: 3001,
     endpoint: "/support/reply",
     needsTavily: false,
     cases: [
@@ -86,7 +86,7 @@ const SUITES = [
     id: "02",
     name: "02-interview-evaluator",
     entry: "02-interview-evaluator/src/server.js",
-    port: 3102,
+    port: 3002,
     endpoint: "/interview/evaluate",
     needsTavily: false,
     cases: [
@@ -171,7 +171,7 @@ const SUITES = [
     id: "03",
     name: "03-career-research",
     entry: "03-career-research/src/server.js",
-    port: 3103,
+    port: 3003,
     endpoint: "/career/analyze",
     needsTavily: true,
     cases: [
@@ -226,12 +226,31 @@ const SUITES = [
         expectStatus: 400,
       },
     ],
+    // second run of the same server with a wrong Tavily key, to show the failure disclosure
+    extraRuns: [
+      {
+        title: "Search failure demo (server restarted with an invalid TAVILY_API_KEY)",
+        env: { TAVILY_API_KEY: "invalid-tavily-key-for-failure-demo" },
+        cases: [
+          {
+            label: "6. Search failure: Tavily key is invalid",
+            body: {
+              targetRole: "Frontend Developer",
+              currentSkills: ["HTML", "CSS", "JavaScript", "React"],
+              experienceLevel: "Fresher",
+              location: "India",
+            },
+            expectStatus: 200,
+          },
+        ],
+      },
+    ],
   },
   {
     id: "04",
     name: "04-university-helpdesk",
     entry: "04-university-helpdesk/src/server.js",
-    port: 3104,
+    port: 3004,
     endpoint: "/helpdesk/chat",
     needsTavily: false,
     cases: [
@@ -265,13 +284,18 @@ const SUITES = [
         body: { prompt: "Am I guaranteed a scholarship with 9.2 CGPA?" },
         expectStatus: 200,
       },
+      {
+        label: "7. Unknown topic (canteen timings), tool must still be called and return found: false",
+        body: { prompt: "What are the canteen timings?" },
+        expectStatus: 200,
+      },
     ],
   },
   {
     id: "05",
     name: "05-expense-assistant",
     entry: "05-expense-assistant/src/server.js",
-    port: 3105,
+    port: 3005,
     endpoint: "/expenses/chat",
     needsTavily: false,
     cases: [
@@ -324,7 +348,7 @@ const SUITES = [
     id: "06",
     name: "06-shopping-advisor",
     entry: "06-shopping-advisor/src/server.js",
-    port: 3106,
+    port: 3006,
     endpoint: "/shopping/chat",
     needsTavily: true,
     cases: [
@@ -387,21 +411,11 @@ async function waitForHealth(port, timeoutMs = 15000) {
   throw new Error(`Server on port ${port} did not become healthy within ${timeoutMs}ms`);
 }
 
-async function runSuite(suite) {
-  console.log(`\n${"=".repeat(70)}\nRunning ${suite.name} on port ${suite.port}\n${"=".repeat(70)}`);
-
-  if (!process.env.GEMINI_API_KEY) {
-    throw new Error("Missing GEMINI_API_KEY in .env");
-  }
-  if (suite.needsTavily && !process.env.TAVILY_API_KEY) {
-    console.log(`[SKIP] ${suite.name} requires TAVILY_API_KEY in .env`);
-    return;
-  }
-
+async function runPhase(suite, phase, transcript) {
   const serverLogs = [];
   const child = spawn(process.execPath, [path.join(ROOT, suite.entry)], {
     cwd: ROOT,
-    env: { ...process.env, PORT: String(suite.port) },
+    env: { ...process.env, ...(phase.env ?? {}), PORT: String(suite.port), NO_COLOR: "1", FORCE_COLOR: "0" },
     stdio: ["ignore", "pipe", "pipe"],
   });
 
@@ -416,14 +430,13 @@ async function runSuite(suite) {
     process.stderr.write(`  [server:err] ${text}`);
   });
 
-  const transcript = [`# Live Test Log — ${suite.name}\n`];
   let failedCount = 0;
 
   try {
     await waitForHealth(suite.port);
 
-    for (let idx = 0; idx < suite.cases.length; idx += 1) {
-      const tc = suite.cases[idx];
+    for (let idx = 0; idx < phase.cases.length; idx += 1) {
+      const tc = phase.cases[idx];
       if (idx > 0 && tc.expectStatus === 200) {
         // wait a bit so I do not hit the free tier rate limit
         await new Promise((r) => setTimeout(r, 8500));
@@ -443,17 +456,42 @@ async function runSuite(suite) {
 
       transcript.push(
         `## ${tc.label}`,
-        `- **Status:** ${res.status} (expected ${tc.expectStatus}) — ${pass ? "PASS" : "FAIL"}`,
+        `- **Status:** ${res.status} (expected ${tc.expectStatus}) - ${pass ? "PASS" : "FAIL"}`,
         `- **Request:**\n\`\`\`json\n${JSON.stringify(tc.body, null, 2)}\n\`\`\``,
         `- **Response:**\n\`\`\`json\n${JSON.stringify(json, null, 2)}\n\`\`\`\n`
       );
     }
   } finally {
     child.kill("SIGTERM");
-    await new Promise((r) => setTimeout(r, 300));
+    await new Promise((r) => setTimeout(r, 500));
   }
 
-  transcript.push("## Server & Tool Execution Logs\n```text", serverLogs.join("").trim(), "```\n");
+  transcript.push(
+    `## Server & Tool Execution Logs${phase.title ? ` (${phase.title})` : ""}\n\`\`\`text`,
+    serverLogs.join("").trim(),
+    "```\n"
+  );
+  return failedCount;
+}
+
+async function runSuite(suite) {
+  console.log(`\n${"=".repeat(70)}\nRunning ${suite.name} on port ${suite.port}\n${"=".repeat(70)}`);
+
+  if (!process.env.GEMINI_API_KEY) {
+    throw new Error("Missing GEMINI_API_KEY in .env");
+  }
+  if (suite.needsTavily && !process.env.TAVILY_API_KEY) {
+    console.log(`[SKIP] ${suite.name} requires TAVILY_API_KEY in .env`);
+    return;
+  }
+
+  const transcript = [`# Live Test Log - ${suite.name}\n`];
+  const phases = [{ cases: suite.cases }, ...(suite.extraRuns ?? [])];
+  let failedCount = 0;
+  for (const phase of phases) {
+    failedCount += await runPhase(suite, phase, transcript);
+  }
+
   fs.mkdirSync(LOG_DIR, { recursive: true });
   const outPath = path.join(LOG_DIR, `${suite.name}.md`);
   fs.writeFileSync(outPath, transcript.join("\n"));

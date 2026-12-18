@@ -2,7 +2,7 @@ import { ChatGoogle } from "@langchain/google";
 import { TavilySearch } from "@langchain/tavily";
 import { createAgent } from "langchain";
 import { getGeminiModel, requireEnv } from "@week1/shared/env";
-import { extractFinalAgentText } from "@week1/shared/extractText";
+import { extractFinalAgentText, extractSearchUrls } from "@week1/shared/extractText";
 import { buildCareerSystemPrompt, buildCareerUserPrompt } from "./prompt.js";
 
 export function logToolActivity(messages, logger = console.log, warn = console.warn) {
@@ -27,10 +27,14 @@ export function logToolActivity(messages, logger = console.log, warn = console.w
         typeof msg.content === "string"
           ? msg.content
           : JSON.stringify(msg.content) ?? "";
+      const urls = extractSearchUrls(msg.content);
       logger("[03-career-research][TOOL RESULT]", {
         name: msg.name,
-        preview: serialized.slice(0, 180),
+        status: msg.status ?? "success",
+        urlCount: urls.length,
+        ...(urls.length === 0 ? { preview: serialized.slice(0, 180) } : {}),
       });
+      urls.forEach((url) => logger(`    url: ${url}`));
     }
   }
 

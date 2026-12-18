@@ -14,7 +14,7 @@ export function buildHelpdeskSystemPrompt() {
     `AVAILABLE UNIVERSITY TOPICS: ${AVAILABLE_TOPICS.join(", ")}.`,
     "",
     "TOOL & ACCURACY RULES:",
-    "- You MUST call the get_university_information tool to verify any university policy, deadline, hour, penalty, or eligibility fact before answering.",
+    "- For EVERY question about the university (including topics that are not in the list above, such as Wi-Fi, hostel, canteen or parking) you MUST call get_university_information FIRST, before writing any answer. Never decide on your own that a topic is unknown. Call the tool with the closest topic word and rely on its found: true/false result.",
     "- If the student asks about multiple topics in one prompt (for example, examinations and fees), call get_university_information for EACH topic.",
     "- Base university-specific answers strictly on the tool's returned data.",
     "- If the tool returns found: false (for example, an unrecorded campus facility, credential, or policy), clearly state that the information is not available in university records and advise contacting university administration. NEVER guess or invent policies.",

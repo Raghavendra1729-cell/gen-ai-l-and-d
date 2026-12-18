@@ -4,6 +4,8 @@ An Express API with one LangChain agent that has three store tools plus Tavily s
 
 ## Setup and run
 
+Run `npm install` once from the `week1` folder, not from inside this folder. The six assignments are npm workspaces and they all use the shared package in `week1/shared`, so the install at the top level links it.
+
 From the `week1` folder:
 
 ```bash
@@ -36,42 +38,51 @@ A blank prompt gives 400 and an upstream failure gives 502.
 
 ## Requests I tested
 
+These are the exact payloads from my live run ([../live-test-logs/06-shopping-advisor.md](../live-test-logs/06-shopping-advisor.md)).
+
 ```bash
-# 1. Price lookup, no Tavily
+# 1. Internal price lookup (MacBook Air -> INR 90,000)
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Price of MacBook Air?"}'
 
-# 2. Laptops up to 60000 (inclusive)
+# 2. Inclusive filter <= INR 60,000 with stock disclosure
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Laptops under or equal to INR 60,000?"}'
 
-# 3. Stock check
+# 3. Stock check (Dell Inspiron -> Out of stock)
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Is Dell Inspiron available?"}'
 
-# 4. Recommendation for a student
+# 4. Recommend available 16GB laptop within INR 60,000 (ASUS Vivobook)
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?"}'
 
-# 5. Store price vs online prices
+# 5. Hybrid internal + Tavily comparison (disclose model uncertainty)
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Compare ASUS Vivobook with online prices"}'
 
-# 6. Laptop and accessories in a budget (bonus tool)
+# 6. Multi-tool + Bonus bundle calculation within INR 60,000
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
-  -d '{"prompt":"Can I buy an available 16GB laptop plus a mouse and mechanical keyboard within INR 60,000?"}'
+  -d '{"prompt":"Can I buy an available 16GB laptop along with a mouse and mechanical keyboard within INR 60,000?"}'
 
-# 7. General question, no tools
+# 7. General knowledge direct LLM answer
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"What is an operating system?"}'
 ```
+
+## What I checked in the answers
+
+- Request 3: when the stock is 0 the answer starts with "Not available - out of stock", not "Yes".
+- Request 5 is the Tavily comparison. The prompt only allows prices that appear in the search results, each with its URL, and says the store catalog has no exact model numbers so it is not a like-for-like comparison.
+- Request 6 uses the bonus `calculate_bundle_cost` tool together with `filter_products`.
+- Every Tavily call is logged in the terminal with the full list of result URLs, under a `----- request N: ... -----` header. Requests that only use the store tools show the header and the store tool calls, and no Tavily lines.
 
 ## Tools
 
@@ -85,11 +96,19 @@ External tool calls are printed in the terminal, and so are the store tool calls
 
 ## Screenshots and logs
 
-Responses: [../screenshots/06-shopping-advisor-responses.png](../screenshots/06-shopping-advisor-responses.png). Terminal tool logs: [../screenshots/06-shopping-advisor-tool-logs.png](../screenshots/06-shopping-advisor-tool-logs.png). Full text: [../live-test-logs/06-shopping-advisor.md](../live-test-logs/06-shopping-advisor.md).
+These are real Terminal captures: the curl requests with the full JSON responses, and the server terminal output for each request. The responses in the screenshots come from a second run, so the wording is a little different from the saved log, but the requests are the same. Full text of the first run: [../live-test-logs/06-shopping-advisor.md](../live-test-logs/06-shopping-advisor.md).
 
-![Assignment 06 responses](../screenshots/06-shopping-advisor-responses.png)
+![06-requests-1-5](../screenshots/06-requests-1-5.png)
 
-![Assignment 06 tool logs](../screenshots/06-shopping-advisor-tool-logs.png)
+![06-requests-6-7](../screenshots/06-requests-6-7.png)
+
+![06-tool-logs-requests-1-4](../screenshots/06-tool-logs-requests-1-4.png)
+
+![06-tool-logs-request-5](../screenshots/06-tool-logs-request-5.png)
+
+![06-tool-logs-request-6](../screenshots/06-tool-logs-request-6.png)
+
+![06-tool-logs-request-7](../screenshots/06-tool-logs-request-7.png)
 
 ## Demo
 

@@ -35,6 +35,24 @@ export function extractTextFromContent(content) {
   return "";
 }
 
+// the model sometimes breaks a labelled line in the middle with a single newline.
+// a line only starts a new line if it begins with one of the known labels (or is blank),
+// anything else is joined back onto the line before it
+export function collapseStrayNewlines(text, labels) {
+  if (typeof text !== "string") return "";
+  const labelStart = new RegExp(`^\\s*(${labels.join("|")})\\s*:`, "i");
+  const out = [];
+  for (const line of text.split("\n")) {
+    const prev = out.at(-1);
+    if (prev !== undefined && prev.trim() !== "" && line.trim() !== "" && !labelStart.test(line)) {
+      out[out.length - 1] = `${prev.trimEnd()} ${line.trim()}`;
+    } else {
+      out.push(line);
+    }
+  }
+  return out.join("\n").trim();
+}
+
 export function extractModelText(result) {
   if (!result) return "";
   if (typeof result === "string") return result.trim();
@@ -80,4 +98,18 @@ export function extractFinalAgentText(agentResult) {
   }
 
   return extractModelText(lastMessage);
+}
+
+// pulls every result url out of a Tavily tool message (string JSON or object)
+export function extractSearchUrls(content) {
+  let data = content;
+  if (typeof content === "string") {
+    try {
+      data = JSON.parse(content);
+    } catch {
+      return [];
+    }
+  }
+  if (!data || !Array.isArray(data.results)) return [];
+  return data.results.map((r) => r?.url).filter((u) => typeof u === "string");
 }

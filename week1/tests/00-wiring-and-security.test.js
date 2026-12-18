@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  collapseStrayNewlines,
+  extractSearchUrls,
   extractFinalAgentText,
   extractModelText,
   extractTextFromContent,
@@ -166,5 +168,21 @@ describe("Shared Helpers, Security & Real Gemini Wire-Schema Verification", () =
         }
       }
     );
+  });
+});
+
+describe("Text helpers", () => {
+  it("joins stray newlines inside a labelled line but keeps the labels", () => {
+    const raw = "Score: 4/10\nStrengths: a function inside\n another function.\nMissing concepts: scope";
+    assert.equal(
+      collapseStrayNewlines(raw, ["Score", "Strengths", "Missing concepts"]),
+      "Score: 4/10\nStrengths: a function inside another function.\nMissing concepts: scope"
+    );
+  });
+
+  it("extracts every url from a Tavily result", () => {
+    const content = JSON.stringify({ results: [{ url: "https://a.example/1" }, { url: "https://b.example/2" }] });
+    assert.deepEqual(extractSearchUrls(content), ["https://a.example/1", "https://b.example/2"]);
+    assert.deepEqual(extractSearchUrls("not json"), []);
   });
 });

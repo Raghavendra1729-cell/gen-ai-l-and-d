@@ -1,7 +1,7 @@
 import { ChatGoogle } from "@langchain/google";
 import { getGeminiModel, requireEnv } from "@week1/shared/env";
-import { extractModelText } from "@week1/shared/extractText";
-import { buildEvaluatorSystemPrompt, buildEvaluatorUserPrompt } from "./rubric.js";
+import { collapseStrayNewlines, extractModelText } from "@week1/shared/extractText";
+import { EVALUATION_LABELS, buildEvaluatorSystemPrompt, buildEvaluatorUserPrompt } from "./rubric.js";
 
 export function createInterviewEvaluatorService() {
   requireEnv(["GEMINI_API_KEY"]);
@@ -30,7 +30,7 @@ export function createInterviewEvaluatorService() {
         { signal: AbortSignal.timeout(30_000) }
       );
 
-      return extractModelText(aiMessage);
+      return collapseStrayNewlines(extractModelText(aiMessage), EVALUATION_LABELS);
     },
   };
 }

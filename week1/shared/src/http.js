@@ -4,6 +4,16 @@ export function createBaseApp(serviceName) {
   const app = express();
   app.disable("x-powered-by");
 
+  // prints a header line for every request so the tool logs below it are easy to match
+  let requestCounter = 0;
+  app.use((req, _res, next) => {
+    if (req.path !== "/health") {
+      requestCounter += 1;
+      console.log(`----- request ${requestCounter}: ${req.method} ${req.path} -----`);
+    }
+    next();
+  });
+
   app.use((_req, res, next) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "DENY");

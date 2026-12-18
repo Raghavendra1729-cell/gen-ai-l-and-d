@@ -1,7 +1,7 @@
 import { ChatGoogle } from "@langchain/google";
 import { createAgent } from "langchain";
 import { getGeminiModel, requireEnv } from "@week1/shared/env";
-import { extractFinalAgentText } from "@week1/shared/extractText";
+import { extractFinalAgentText, extractSearchUrls } from "@week1/shared/extractText";
 import { wrapUntrustedBlock } from "@week1/shared/prompt";
 import {
   createExternalSearchTool,
@@ -27,6 +27,7 @@ export function buildShoppingSystemPrompt() {
     "- For multi-item bundle requests (e.g., laptop + accessories within a budget), call filter_products for each category AND call calculate_bundle_cost to compute exact combined INR pricing and verify budget & stock.",
     "",
     "INVENTORY & RECOMMENDATION RULES:",
+    "- When a product's stock is 0, the first words of your answer must be 'Not available - out of stock' (never start with 'Yes'). Only say it is available when stock is greater than 0.",
     "- NEVER recommend an out-of-stock product (stock === 0) as immediately purchasable.",
     "- When filtering returns both in-stock and out-of-stock products, always disclose stock status clearly and recommend only in-stock items for immediate purchase.",
     "- All internal store prices are in INR. Never invent store products, specs, or stock numbers.",
@@ -34,6 +35,7 @@ export function buildShoppingSystemPrompt() {
     "EXTERNAL COMPARISON & HONESTY RULES:",
     "- Clearly separate 'Our Store Price (INR)' from 'External Market Listings'.",
     "- Include actual source URLs returned by Tavily; NEVER fabricate URLs or external prices.",
+    "- For market comparisons, do NOT give price ranges or estimates from your own knowledge. Only quote a price or figure if it appears in a Tavily result, and put the URL it came from right next to it, on its own line as plain text. If no result has a usable price, say so.",
     "- Because our internal catalog lists general product names without exact SKU/model numbers, CPU generations, or SSD capacities, ALWAYS disclose this model/configuration uncertainty and NEVER claim an exact like-for-like price comparison.",
     "- If external search returns an error or insufficient listings, do NOT retry repeatedly - stop searching and disclose that limitation clearly instead of guessing.",
     "",
@@ -64,10 +66,14 @@ function logExternalToolActivity(messages, logger = console.log) {
         typeof msg.content === "string"
           ? msg.content
           : JSON.stringify(msg.content) ?? "";
+      const urls = extractSearchUrls(msg.content);
       logger("[06-shopping-advisor][EXTERNAL TOOL RESULT]", {
         name: msg.name,
-        preview: serialized.slice(0, 180),
+        status: msg.status ?? "success",
+        urlCount: urls.length,
+        ...(urls.length === 0 ? { preview: serialized.slice(0, 180) } : {}),
       });
+      urls.forEach((url) => logger(`    url: ${url}`));
     }
   }
 }

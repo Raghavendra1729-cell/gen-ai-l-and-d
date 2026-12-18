@@ -1,5 +1,14 @@
 import { sanitizePromptData } from "@week1/shared/prompt";
 
+export const EVALUATION_LABELS = Object.freeze([
+  "Score",
+  "Verdict",
+  "Strengths",
+  "Missing concepts",
+  "Improved answer",
+  "Follow-up",
+]);
+
 export function buildEvaluatorSystemPrompt() {
   return [
     "You are a Technical Interview Evaluator helping software engineering candidates practice.",

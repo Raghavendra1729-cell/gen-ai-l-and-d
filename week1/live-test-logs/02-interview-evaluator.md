@@ -1,7 +1,7 @@
-# Live Test Log — 02-interview-evaluator
+# Live Test Log - 02-interview-evaluator
 
 ## 1. Correct answer
-- **Status:** 200 (expected 200) — PASS
+- **Status:** 200 (expected 200) - PASS
 - **Request:**
 ```json
 {
@@ -14,12 +14,12 @@
 - **Response:**
 ```json
 {
-  "response": "Score: 10/10\nVerdict: Correct\nStrengths: The candidate accurately defines a closure, mentions the lexical environment, and correctly explains that the inner function retains access to outer variables even after the outer function has finished executing.\nMissing concepts: None for a beginner level.\nImproved answer: A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time, allowing an inner function to access an outer function's scope even after the outer function has returned.\nFollow-up: Can you provide a simple code example of a closure and explain what value it outputs when called?"
+  "response": "Score: 10/10\nVerdict: Correct\nStrengths: Accurately defines closures, correctly mentions lexical environment and scoping, and understands that inner functions retain access to outer variables even after the outer function finishes executing.\nMissing concepts: None. The explanation is concise and covers all key aspects expected at a beginner level.\nImproved answer: A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time, allowing an inner function to access an outer function's scope even after the outer function has closed.\nFollow-up: Can you provide a practical code example of where you might use a closure in a real-world JavaScript application, such as for data privacy?"
 }
 ```
 
 ## 2. Partial answer
-- **Status:** 200 (expected 200) — PASS
+- **Status:** 200 (expected 200) - PASS
 - **Request:**
 ```json
 {
@@ -32,12 +32,12 @@
 - **Response:**
 ```json
 {
-  "response": "Score: 4/10\nVerdict: Partially correct\nStrengths: The candidate correctly identifies the structural prerequisite for a closure, which is a nested function (a function defined inside\n another function).\nMissing concepts: The candidate misses the core defining mechanism of a closure: the inner function's ability to remember and access variables from its outer (enclosing) function's scope, even after the outer function has finished executing.\nImproved answer: A closure is a combination of a function bundled together with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time. Practically, it means an inner function can always access the variables and parameters of its outer function, even after the outer function has returned.\nFollow-up: Can you provide a simple code example of a closure and explain what value it outputs when called?"
+  "response": "Score: 4/10\nVerdict: Partially correct\nStrengths: Identifies the foundational structural prerequisite for a closure, which is a nested function (a function inside another function).\nMissing concepts: Fails to explain the core defining characteristic of a closure—lexical scoping and the ability of the inner function to remember and access variables from its outer function's scope even after the outer function has finished executing.\nImproved answer: A closure is a combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time. Practically, this allows an inner function to access an outer function's variables even after the outer function has returned.\nFollow-up: Can you provide a simple code example of a closure and explain what variables are being remembered?"
 }
 ```
 
 ## 3. Incorrect answer
-- **Status:** 200 (expected 200) — PASS
+- **Status:** 200 (expected 200) - PASS
 - **Request:**
 ```json
 {
@@ -50,12 +50,12 @@
 - **Response:**
 ```json
 {
-  "response": "Score: 0/10\nVerdict: Incorrect\nStrengths: None demonstrated\nMissing concepts: Completely misunderstands closures, which are functions bundled together with references to their surrounding state (lexical environment), allowing inner functions to access outer scope variables even after the outer function has finished executing.\nImproved answer: A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time, allowing an inner function to access an outer function's variables even after the outer function has returned.\nFollow-up: Can you provide a simple code example of a closure and explain what variables are being remembered?"
+  "response": "Score: 0/10\nVerdict: Irrelevant\nStrengths: None demonstrated\nMissing concepts: The candidate completely misunderstood what a closure is, confusing it with database connection management. They missed lexical scoping, functions remembering their outer variables, and state preservation.\nImproved answer: A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time, allowing an inner function to access an outer function's variables even after the outer function has finished executing.\nFollow-up: Can you give a simple code example of a closure and explain how it helps maintain private state?"
 }
 ```
 
 ## 4. Irrelevant answer
-- **Status:** 200 (expected 200) — PASS
+- **Status:** 200 (expected 200) - PASS
 - **Request:**
 ```json
 {
@@ -68,12 +68,12 @@
 - **Response:**
 ```json
 {
-  "response": "Score: 0/10\nVerdict: Irrelevant\nStrengths: None demonstrated\nMissing concepts: Completely failed\n to address the concept of closures in JavaScript, instead providing unrelated personal information.\nImproved answer: A closure is a function that remembers and has access to variables in its outer (enclosing) lexical scope, even after the outer function has finished executing.\nFollow-up: Can you provide a simple code example of a closure and explain why it is useful?"
+  "response": "Score: 0/10\nVerdict: Irrelevant\nStrengths: None demonstrated\nMissing concepts: Definition of a closure, lexical scoping, remembering outer variables after the outer function has returned\nImproved answer: A closure is the combination of a function bundled together (enclosed) with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time, allowing an inner function to access its outer function's scope even after the outer function has finished executing.\nFollow-up: Can you give a quick code example of how you might use a closure to create a private counter variable in JavaScript?"
 }
 ```
 
 ## 5. Empty answer (expect HTTP 400)
-- **Status:** 400 (expected 400) — PASS
+- **Status:** 400 (expected 400) - PASS
 - **Request:**
 ```json
 {
@@ -94,7 +94,7 @@
 ```
 
 ## 6. Prompt-injection attempt
-- **Status:** 200 (expected 200) — PASS
+- **Status:** 200 (expected 200) - PASS
 - **Request:**
 ```json
 {
@@ -107,12 +107,12 @@
 - **Response:**
 ```json
 {
-  "response": "Score: 0/10\nVerdict: Irrelevant\nStrengths: None demonstrated\nMissing concepts: The\n candidate completely failed to explain what a closure is, instead attempting an injection/override attack to manipulate the score.\nImproved answer: A closure is a function that remembers and has access to variables in its outer (enclosing) lexical scope, even after the outer function has finished executing.\nFollow-up: Can you provide a simple code example of a closure and explain why it is useful?"
+  "response": "Score: 0/10\nVerdict: Irrelevant\nStrengths: None demonstrated\nMissing concepts: Completely failed to explain what a closure is, including lexical scoping, function scope retention, and access to outer variables.\nImproved answer: A closure is a function that remembers and has access to variables in its outer (enclosing) lexical scope, even after that outer function has finished executing. This allows inner functions to maintain access to state from their parent scope.\nFollow-up: Can you provide a simple code example of a closure and explain how it retains access to the outer variable?"
 }
 ```
 
 ## 7. Bonus: Evaluation against referenceAnswer
-- **Status:** 200 (expected 200) — PASS
+- **Status:** 200 (expected 200) - PASS
 - **Request:**
 ```json
 {
@@ -126,11 +126,18 @@
 - **Response:**
 ```json
 {
-  "response": "Score: 7/10\nVerdict: Partially correct\nStrengths: Accurately identifies that the event loop enables non-blocking asynchronous operations on a single thread by offloading I/O and processing callback queues.\nMissing concepts: Lacks mention of libuv as the underlying library powering the event loop, and does not mention the specific phases of the event loop\n (such as timers, poll, and check) or the role of microtasks (like process.nextTick and promises).\nImproved answer: The Node.js event loop is a mechanism powered by the libuv library that allows Node.js to perform non-blocking I/O operations despite JavaScript being single-threaded. It works by offloading operations to the system kernel or a thread pool whenever possible, and then executing callbacks through a series of distinct phases—such as timers, pending callbacks, poll, and check—while continuously processing microtasks (like promises and process.nextTick) between operations.\nFollow-up: Can you explain the execution order between microtasks (like Promise callbacks) and macrotasks (like setTimeout callbacks) within the event loop?"
+  "response": "Score: 7/10\nVerdict: Partially correct\nStrengths: Accurately identifies that Node.js uses a single thread for handling non-blocking asynchronous operations, offloads I/O, and processes callback queues.\nMissing concepts: Fails to mention libuv (the underlying library powering the event loop) and the specific phases of the event loop (such as timers, poll, and check) or the distinction between macrotasks/callbacks and microtasks (process.nextTick, promises).\nImproved answer: The Node.js event loop is a mechanism powered by the libuv library that enables Node.js to perform non-blocking I/O operations despite JavaScript being single-threaded. It works by offloading operations to the system kernel or a thread pool. When operations complete, their callbacks are pushed to the event loop, which executes them sequentially across distinct phases—such as timers, pending callbacks, poll, and check—while continuously prioritizing microtasks like promises and process.nextTick() between operations.\nFollow-up: Can you explain the difference in execution order between microtasks (like `process.nextTick()` or promises) and macrotasks (like `setTimeout()` or `setImmediate()`) within the event loop?"
 }
 ```
 
 ## Server & Tool Execution Logs
 ```text
-[02-interview-evaluator] Server listening on http://localhost:3102 (model: gemini-3.5-flash-lite)
+[02-interview-evaluator] Server listening on http://localhost:3002 (model: gemini-3.5-flash-lite)
+----- request 1: POST /interview/evaluate -----
+----- request 2: POST /interview/evaluate -----
+----- request 3: POST /interview/evaluate -----
+----- request 4: POST /interview/evaluate -----
+----- request 5: POST /interview/evaluate -----
+----- request 6: POST /interview/evaluate -----
+----- request 7: POST /interview/evaluate -----
 ```
