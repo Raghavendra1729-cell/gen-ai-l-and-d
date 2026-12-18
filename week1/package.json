@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "AI Engineering Week 1 Assignments (01-06): Gemini SDK, LangChain, Tavily, Custom Tools, and Multi-Tool Agents",
+  "description": "Week 1 assignments 01 to 06: Gemini SDK, LangChain, Tavily and custom tools",
   "engines": {
     "node": ">=20.0.0"
   },

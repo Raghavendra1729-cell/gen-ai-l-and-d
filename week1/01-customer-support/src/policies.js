@@ -1,9 +1,5 @@
 import { sanitizePromptData } from "@week1/shared/prompt";
 
-/**
- * Official e-commerce company policies (kept separate from user input so
- * policies can be maintained independently and never confused with user claims).
- */
 export const COMPANY_POLICIES = Object.freeze([
   "Returns are accepted within seven days of delivery.",
   "Refunds take five to seven business days after approval.",

@@ -6,7 +6,7 @@ export const expenseChatSchema = z.object({
     .trim()
     .min(1, "prompt must not be empty")
     .max(2000, "prompt must be at most 2000 characters"),
-  // Bonus: explicit application-level authorization flag for add_expense mutations
+  // bonus: caller must set this to true before add_expense can change data
   allowExpenseMutation: z
     .boolean({ error: "allowExpenseMutation must be a boolean when provided" })
     .optional()

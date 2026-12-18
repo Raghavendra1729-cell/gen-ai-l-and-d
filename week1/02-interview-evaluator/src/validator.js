@@ -12,7 +12,7 @@ export const interviewEvaluationSchema = z.object({
   difficulty: trimmedRequiredString("difficulty", 60),
   question: trimmedRequiredString("question", 2000),
   candidateAnswer: trimmedRequiredString("candidateAnswer", 6000),
-  // Bonus: optional reference answer; if supplied, must be a non-empty string
+  // bonus: optional reference answer
   referenceAnswer: z
     .string({ error: "referenceAnswer must be a non-empty string when provided" })
     .trim()

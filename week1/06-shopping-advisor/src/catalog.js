@@ -21,10 +21,7 @@ function formatProduct(product) {
   };
 }
 
-/**
- * Safely parses a RAM string like "16GB" or "8 GB" into a numeric GB value.
- * Returns null for accessories or entries without a valid RAM specification.
- */
+// "16GB" -> 16, null if there is no RAM value
 export function parseRamGB(ramValue) {
   if (typeof ramValue !== "string") return null;
   const match = ramValue.trim().match(/^(\d+(?:\.\d+)?)\s*gb$/i);
@@ -33,10 +30,6 @@ export function parseRamGB(ramValue) {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
 }
 
-/**
- * Deterministic internal product lookup by normalized name (exact match first,
- * then partial substring match).
- */
 export function searchProduct(productName, catalog = products) {
   const normalized =
     typeof productName === "string"
@@ -85,11 +78,6 @@ export function searchProduct(productName, catalog = products) {
   };
 }
 
-/**
- * Deterministic catalog filter by category, inclusive maxPrice (INR), and optional minRamGB.
- * Returns matching items including stock metadata so callers can disclose out-of-stock products
- * while avoiding recommending them as immediately purchasable.
- */
 export function filterProducts(
   { category, maxPrice, minRamGB } = {},
   catalog = products
@@ -172,9 +160,6 @@ export function filterProducts(
   };
 }
 
-/**
- * Checks store inventory for a specific product.
- */
 export function checkStock(productName, catalog = products) {
   const lookup = searchProduct(productName, catalog);
   if (!lookup.found) {
@@ -212,12 +197,6 @@ export function checkStock(productName, catalog = products) {
   };
 }
 
-/**
- * Bonus: Deterministically computes combined cost of multiple selected products
- * with quantities, aggregates duplicate items before checking stock sufficiency,
- * separates ambiguous vs missing products, and checks an optional budget only
- * when all requested items resolve cleanly.
- */
 export function calculateBundleCost({ items, budget } = {}, catalog = products) {
   if (!Array.isArray(items) || items.length === 0) {
     return {

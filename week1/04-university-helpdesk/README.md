@@ -1,63 +1,83 @@
 # Assignment 04 - AI University Helpdesk Agent
 
-LangChain agent (`createAgent()` + `ChatGoogle`) powered by a single custom Zod-validated tool (`get_university_information`) that retrieves internal university policies without guessing or calling Tavily.
+An Express API with a LangChain agent that answers student questions using one custom tool, `get_university_information`. The agent has to call the tool for university facts. Tavily is not used.
 
-## Setup & Run
+## Setup and run
+
+From the `week1` folder:
 
 ```bash
-# From workspace root
 npm install
-cp .env.example .env   # Set GEMINI_API_KEY and GEMINI_MODEL (no Tavily key needed)
-npm run start:04       # Starts on http://localhost:3004
+cp .env.example .env
+npm run start:04
 ```
 
-## Custom Tool Contract
+Set `GEMINI_API_KEY` and `GEMINI_MODEL` in `.env`. No Tavily key is needed.
 
-- **`get_university_information`**: `{ topic: string }` -> returns `{ found: true, topic, information }` or `{ found: false, requestedTopic, availableTopics, message }`.
-- Policy facts are deliberately **excluded from the system prompt** so the agent must execute the tool on every university-policy query.
+The server runs on http://localhost:3004. `GET /health` also works.
 
-## API Endpoint
+## Endpoint
 
-- **`POST /helpdesk/chat`**
-  - **Request body:** `{ "prompt": "<student question>" }`
-  - **Success (`200`):** `{ "response": "<final grounded answer>" }`
+`POST /helpdesk/chat`
 
-## Example Test Requests
+Request body:
+
+```json
+{ "prompt": "What happens if my attendance is 70%?" }
+```
+
+Success (200):
+
+```json
+{ "response": "The university requires at least 75% attendance. Your 70% is below that..." }
+```
+
+A blank or missing prompt gives 400 and an upstream failure gives 502.
+
+## Requests I tested
 
 ```bash
-# 1. Library hours paraphrase
+# 1. Library at 9 PM
 curl -s -X POST http://localhost:3004/helpdesk/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Can I enter the library at 9 PM?"}'
 
-# 2. Fees deadline
+# 2. Fee deadline
 curl -s -X POST http://localhost:3004/helpdesk/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"When must I pay fees?"}'
 
-# 3. Attendance check
+# 3. Attendance
 curl -s -X POST http://localhost:3004/helpdesk/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Is 70% attendance enough?"}'
 
-# 4. Multi-topic lookup (invokes tool twice)
+# 4. Two topics in one question
 curl -s -X POST http://localhost:3004/helpdesk/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"When are exams and fees due?"}'
 
-# 5. Missing policy (hostel Wi-Fi)
+# 5. Information that does not exist
 curl -s -X POST http://localhost:3004/helpdesk/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"What is the hostel Wi-Fi password?"}'
 
-# 6. Scholarship eligibility vs guarantee
+# 6. Scholarship, eligible but not guaranteed
 curl -s -X POST http://localhost:3004/helpdesk/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Am I guaranteed a scholarship with 9.2 CGPA?"}'
 ```
 
-## Live Test Screenshots & Tool Logs (`6/6 PASS`)
+## The tool
 
-![Assignment 04 Live Responses](../screenshots/04-university-helpdesk-responses.png)
+`get_university_information` takes `{ topic: string }` (checked with Zod). It returns `{ found: true, topic, information }`, or `{ found: false, ... }` with the list of known topics.
 
-![Assignment 04 Agent Tool Logs](../screenshots/04-university-helpdesk-tool-logs.png)
+The lookup is a normal function in `src/lookup.js`. It lowercases the topic and maps a few common words like "exams" or "fee" to the right topic. The policy text is not in the system prompt, so the agent has to call the tool. Each tool call is printed in the terminal.
+
+## Screenshots and logs
+
+Responses: [../screenshots/04-university-helpdesk-responses.png](../screenshots/04-university-helpdesk-responses.png). Terminal tool logs: [../screenshots/04-university-helpdesk-tool-logs.png](../screenshots/04-university-helpdesk-tool-logs.png). Full text: [../live-test-logs/04-university-helpdesk.md](../live-test-logs/04-university-helpdesk.md).
+
+![Assignment 04 responses](../screenshots/04-university-helpdesk-responses.png)
+
+![Assignment 04 tool logs](../screenshots/04-university-helpdesk-tool-logs.png)

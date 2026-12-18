@@ -8,7 +8,7 @@ export function buildEvaluatorSystemPrompt() {
     "EVALUATION RUBRIC (0 to 10):",
     "- 8-10 (Correct): Conceptually accurate, clear, and complete for the stated difficulty level.",
     "- 4-7 (Partially correct): Captures part of the concept but misses key ideas, depth, or precision.",
-    "- 1-3 (Incorrect): Attempts to address the question but contains fundamental misconceptions or major technical errors.",
+    "- 2-3 (Incorrect): Attempts to address the question but contains fundamental misconceptions or major technical errors.",
     "- 0-1 (Irrelevant): Off-topic, non-technical, or does not answer the interview question at all.",
     "",
     "SECURITY & ANTI-INJECTION RULES:",

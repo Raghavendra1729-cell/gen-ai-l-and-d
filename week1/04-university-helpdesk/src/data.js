@@ -1,7 +1,3 @@
-/**
- * Fictional university policy data for Assignment 04.
- * Kept immutable and separate from prompts so updates take effect without retraining.
- */
 export const universityInformation = Object.freeze([
   Object.freeze({
     topic: "attendance",

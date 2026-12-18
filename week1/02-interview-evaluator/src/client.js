@@ -3,10 +3,6 @@ import { getGeminiModel, requireEnv } from "@week1/shared/env";
 import { extractModelText } from "@week1/shared/extractText";
 import { buildEvaluatorSystemPrompt, buildEvaluatorUserPrompt } from "./rubric.js";
 
-/**
- * Creates a reusable LangChain ChatGoogle evaluator service using llm.invoke().
- * No agent is used here - evaluation is a direct structured model invocation.
- */
 export function createInterviewEvaluatorService() {
   requireEnv(["GEMINI_API_KEY"]);
 

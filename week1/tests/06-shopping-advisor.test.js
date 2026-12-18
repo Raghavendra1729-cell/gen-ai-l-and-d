@@ -28,7 +28,7 @@ describe("Assignment 06 - AI Shopping Advisor and Market Comparison Agent", () =
     const unknown = searchProduct("iPad Pro");
     assert.equal(unknown.found, false);
 
-    // Partial match across multiple items ("o" matches Lenovo, Vivobook, MacBook, Inspiron, Logitech, Keyboard)
+    // partial name matches more than one product
     const multi = searchProduct("o");
     assert.equal(multi.found, true);
     assert.equal(multi.multipleMatches, true);
@@ -42,7 +42,7 @@ describe("Assignment 06 - AI Shopping Advisor and Market Comparison Agent", () =
   });
 
   it("filters by category, inclusive maxPrice (including 0), and minRamGB while exposing stock metadata", () => {
-    // Calling with no arguments returns clean error instead of crashing
+    // no arguments should give an error, not crash
     assert.ok(filterProducts().error);
 
     // Inclusive maxPrice 60000 returns Lenovo (45k), ASUS (55k), and Dell (60k, out of stock)
@@ -77,7 +77,7 @@ describe("Assignment 06 - AI Shopping Advisor and Market Comparison Agent", () =
   });
 
   it("calculates bundle cost, aggregates duplicate-item stock, and skips budgetCheck on incomplete bundles (Bonus)", () => {
-    // ASUS Vivobook (55000) + Logitech Mouse (1500) + Mechanical Keyboard (3500) = 60000 exact!
+    // 55000 + 1500 + 3500 = 60000 exactly
     const exactBundle = calculateBundleCost({
       items: [
         { productName: "ASUS Vivobook", quantity: 1 },

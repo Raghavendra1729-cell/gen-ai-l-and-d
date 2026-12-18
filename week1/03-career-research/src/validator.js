@@ -21,7 +21,7 @@ export const careerAnalyzeSchema = z.object({
     .max(50, "currentSkills must contain at most 50 items"),
   experienceLevel: trimmedRequiredString("experienceLevel", 100),
   location: trimmedRequiredString("location", 150),
-  // Bonus: optional weeksAvailable to customize roadmap duration (defaults to 4 weeks)
+  // bonus: optional, roadmap length (default 4 weeks)
   weeksAvailable: z
     .number({ error: "weeksAvailable must be an integer between 1 and 52" })
     .int("weeksAvailable must be an integer")

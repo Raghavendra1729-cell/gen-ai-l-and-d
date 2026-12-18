@@ -3,6 +3,7 @@ import { getGeminiModel, requireEnv } from "@week1/shared/env";
 import { extractModelText } from "@week1/shared/extractText";
 import { buildSupportSystemInstruction, buildSupportUserPrompt } from "./policies.js";
 
+// retry only for temporary Gemini errors (429, 500, 503)
 function isTransientError(error) {
   const status = error?.status ?? error?.code;
   if (status === 429 || status === 503 || status === 500) return true;
@@ -10,11 +11,6 @@ function isTransientError(error) {
   return msg.includes('"code":503') || msg.includes('"code":429') || msg.includes("UNAVAILABLE");
 }
 
-/**
- * Creates a reusable native Gemini SDK support-reply service.
- * The GoogleGenAI client is instantiated once and reused across requests,
- * with bounded retry for transient upstream 503/429 spikes.
- */
 export function createSupportService() {
   requireEnv(["GEMINI_API_KEY"]);
 

@@ -41,9 +41,6 @@ export function logToolActivity(messages, logger = console.log, warn = console.w
   return toolCallCount;
 }
 
-/**
- * Creates a reusable LangChain search-enabled agent with ChatGoogle + TavilySearch.
- */
 export function createCareerResearchService() {
   requireEnv(["GEMINI_API_KEY", "TAVILY_API_KEY"]);
 

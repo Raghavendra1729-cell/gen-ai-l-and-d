@@ -42,10 +42,6 @@ const TOPIC_ALIASES = Object.freeze({
   "scholarship eligibility": "scholarship",
 });
 
-/**
- * Normalizes a topic string (case, underscores/hyphens, punctuation, whitespace)
- * and retrieves matching university policy data deterministically.
- */
 export function lookupUniversityInformation(topic) {
   if (typeof topic !== "string" || !topic.trim()) {
     return {

@@ -8,11 +8,7 @@ import {
   getTotalExpenses,
 } from "./service.js";
 
-/**
- * Gemini v1beta function calling rejects OBJECT schemas with empty `properties: {}`.
- * Including a single optional flag keeps `tool.invoke({})` 100% valid while ensuring
- * Gemini receives a non-empty `parameters.properties` map.
- */
+// Gemini rejects tool schemas with no properties, so this has one optional flag
 export const emptyObjectSchema = z.object({
   includeSummary: z
     .boolean()
@@ -60,10 +56,6 @@ export const addExpenseSchema = z.object({
     .describe("Whether the user explicitly asked and confirmed to record this new expense"),
 });
 
-/**
- * Builds the 4 required expense tools + bonus add_expense tool bound to a store.
- * `isMutationAuthorized` is checked in application code (not just prompt instructions).
- */
 export function createExpenseTools(
   store,
   { isMutationAuthorized = () => false, logger = console.log } = {}

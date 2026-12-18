@@ -1,7 +1,3 @@
-/**
- * Deterministic JavaScript financial calculations for Assignment 05.
- * All arithmetic happens in JavaScript - never delegated to LLM estimation.
- */
 
 const MAX_EXPENSE_RECORDS = 500;
 const MAX_SINGLE_AMOUNT = 1_000_000_000;
@@ -67,7 +63,7 @@ export function getCategoryExpenses(store, category) {
 }
 
 export function getExpenseBreakdown(store) {
-  // Use Map instead of plain {} so prototype keys like "toString" or "__proto__" are completely safe.
+  // Map so category names like "toString" do not clash with object keys
   const totalsByCategory = new Map();
   let rawTotal = 0;
 
@@ -147,12 +143,6 @@ export function getBudgetStatus(store, proposedAmount) {
   return status;
 }
 
-/**
- * Bonus: Adds a new expense to the in-memory store.
- * Enforces explicit application-level authorization (`authorized === true`),
- * explicit user confirmation (`userConfirmed === true`), positive finite bounds,
- * and an in-memory record cap.
- */
 export function addExpense(
   store,
   { category, amount, authorized = false, userConfirmed = true }

@@ -11,11 +11,6 @@ const PLACEHOLDER_VALUES = new Set([
   "your_api_key_here",
 ]);
 
-/**
- * Loads environment variables from the assignment directory first (if provided),
- * then falls back to the workspace root .env file without overriding existing values.
- * Never logs secret values.
- */
 export function loadEnv(assignmentDir) {
   if (assignmentDir) {
     dotenv.config({ path: path.join(assignmentDir, ".env"), quiet: true });
@@ -23,10 +18,6 @@ export function loadEnv(assignmentDir) {
   dotenv.config({ path: path.join(WORKSPACE_ROOT, ".env"), quiet: true });
 }
 
-/**
- * Verifies required environment variables exist, are non-empty, and are not
- * unedited .env.example placeholder strings. Never prints secret values.
- */
 export function requireEnv(keys) {
   const missing = keys.filter((key) => {
     const val = process.env[key];

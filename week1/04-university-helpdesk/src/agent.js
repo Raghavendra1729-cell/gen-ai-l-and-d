@@ -6,11 +6,7 @@ import { wrapUntrustedBlock } from "@week1/shared/prompt";
 import { AVAILABLE_TOPICS } from "./data.js";
 import { createUniversityInfoTool } from "./tools.js";
 
-/**
- * Notice: Policy values are intentionally NOT pasted into the system prompt.
- * Only the list of queryable topic names is given so the agent MUST retrieve
- * live policy facts through get_university_information.
- */
+// The policy text is not in the prompt on purpose. The agent has to call the tool.
 export function buildHelpdeskSystemPrompt() {
   return [
     "You are an AI University Helpdesk Agent answering student questions about university policies and deadlines.",

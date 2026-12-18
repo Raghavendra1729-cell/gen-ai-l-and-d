@@ -1,6 +1,3 @@
-/**
- * Starts an Express app on an ephemeral localhost port for isolated HTTP tests.
- */
 export async function withTestServer(app, fn) {
   const server = await new Promise((resolve) => {
     const s = app.listen(0, "127.0.0.1", () => resolve(s));

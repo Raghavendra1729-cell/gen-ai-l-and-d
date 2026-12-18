@@ -1,18 +1,8 @@
 #!/usr/bin/env node
-/**
- * Live Acceptance Test Runner for Week 1 Assignments (01-06).
- *
- * Prerequisites:
- *   1. Copy .env.example to .env at the root of GenAI_LLD/week1
- *   2. Fill in GEMINI_API_KEY (and TAVILY_API_KEY for Assignments 03 & 06)
- *
- * Usage:
- *   npm run test:live               # Runs all 6 assignments sequentially
- *   npm run test:live -- --only 01  # Runs only Assignment 01 (supports 01..06)
- *
- * Saves clean request/response + agent tool-call logs to live-test-logs/
- * (gitignored so no sensitive data is ever committed).
- */
+// Runs real requests against each assignment server and saves the
+// request/response and tool logs in live-test-logs/.
+// Needs a .env with GEMINI_API_KEY (and TAVILY_API_KEY for 03 and 06).
+// Usage: npm run test:live   or   npm run test:live -- --only 04
 
 import { spawn } from "node:child_process";
 import fs from "node:fs";
@@ -435,7 +425,7 @@ async function runSuite(suite) {
     for (let idx = 0; idx < suite.cases.length; idx += 1) {
       const tc = suite.cases[idx];
       if (idx > 0 && tc.expectStatus === 200) {
-        // Polite pacing for Gemini free-tier 15 RPM limit (agents use ~2-3 calls/request)
+        // wait a bit so I do not hit the free tier rate limit
         await new Promise((r) => setTimeout(r, 8500));
       }
       console.log(`\n--- ${tc.label} ---`);

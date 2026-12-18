@@ -1,71 +1,92 @@
 # Assignment 06 - AI Shopping Advisor and Market Comparison Agent
 
-Hybrid LangChain agent (`createAgent()` + `ChatGoogle`) integrating deterministic internal store catalog tools with external **Tavily Search** for market price comparisons.
+An Express API with one LangChain agent that has three store tools plus Tavily search. Store questions (price, stock, filters) use my own tools. Tavily is only used when someone asks for online prices or a comparison. All store prices are in INR.
 
-## Setup & Run
+## Setup and run
+
+From the `week1` folder:
 
 ```bash
-# From workspace root
 npm install
-cp .env.example .env   # Set GEMINI_API_KEY, GEMINI_MODEL, and TAVILY_API_KEY
-npm run start:06       # Starts on http://localhost:3006
+cp .env.example .env
+npm run start:06
 ```
 
-## Registered Tools
+Set `GEMINI_API_KEY` and `GEMINI_MODEL` in `.env`. Also set `TAVILY_API_KEY`.
 
-1. `search_product` (Custom) - looks up a store product's price (INR), specs, and stock
-2. `filter_products` (Custom) - deterministic filter by `category`, inclusive `maxPrice`, and optional `minRamGB` (returns stock metadata so out-of-stock products are disclosed but never recommended as immediately purchasable)
-3. `check_stock` (Custom) - returns exact availability status for a product
-4. `calculate_bundle_cost` (Custom **Bonus**) - calculates combined INR cost of multiple selected items & quantities, checks stock sufficiency, and verifies budget fit
-5. `TavilySearch` (External) - used only for external online price research/comparisons (never for routine store lookups); model/SKU uncertainty is explicitly disclosed alongside retrieved URLs
+The server runs on http://localhost:3006. `GET /health` also works.
 
-## API Endpoint
+## Endpoint
 
-- **`POST /shopping/chat`**
-  - **Request body:** `{ "prompt": "<shopping question>" }`
-  - **Success (`200`):** `{ "response": "<final natural-language answer>" }`
+`POST /shopping/chat`
 
-## Example Test Requests
+Request body:
+
+```json
+{ "prompt": "I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?" }
+```
+
+Success (200):
+
+```json
+{ "response": "The ASUS Vivobook costs INR 55,000, has 16GB RAM and is in stock. The Dell Inspiron also fits but is out of stock..." }
+```
+
+A blank prompt gives 400 and an upstream failure gives 502.
+
+## Requests I tested
 
 ```bash
-# 1. Internal price lookup (no Tavily call)
+# 1. Price lookup, no Tavily
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Price of MacBook Air?"}'
 
-# 2. Inclusive budget filter with stock disclosure
+# 2. Laptops up to 60000 (inclusive)
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Laptops under or equal to INR 60,000?"}'
 
-# 3. Stock check (Dell Inspiron -> Out of stock)
+# 3. Stock check
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Is Dell Inspiron available?"}'
 
-# 4. Student recommendation (ASUS Vivobook)
+# 4. Recommendation for a student
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"I am a software engineering student looking for a laptop within 60000 with at least 16GB RAM. What should I buy from your store?"}'
 
-# 5. Hybrid internal + Tavily comparison
+# 5. Store price vs online prices
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Compare ASUS Vivobook with online prices"}'
 
-# 6. Multi-item bundle within INR 60,000 (Bonus tool)
+# 6. Laptop and accessories in a budget (bonus tool)
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"Can I buy an available 16GB laptop plus a mouse and mechanical keyboard within INR 60,000?"}'
 
-# 7. General knowledge direct LLM answer
+# 7. General question, no tools
 curl -s -X POST http://localhost:3006/shopping/chat \
   -H "Content-Type: application/json" \
   -d '{"prompt":"What is an operating system?"}'
 ```
 
-## Live Test Screenshots & Tool Logs (`7/7 PASS`)
+## Tools
 
-![Assignment 06 Live Responses](../screenshots/06-shopping-advisor-responses.png)
+1. `search_product` takes `productName` and gives price, RAM, category and stock.
+2. `filter_products` takes `category`, optional `maxPrice` (inclusive) and optional `minRamGB`. It returns every match with its stock, so out-of-stock items are shown but not recommended.
+3. `check_stock` takes `productName` and says if it is available.
+4. `calculate_bundle_cost` is the bonus tool. It adds up several products with quantities, checks stock and checks an optional budget.
+5. Tavily search for external prices. The catalogue has no exact model numbers, so the answer says the comparison is not exact. It shows the source links Tavily returned.
 
-![Assignment 06 Agent Tool Logs](../screenshots/06-shopping-advisor-tool-logs.png)
+External tool calls are printed in the terminal, and so are the store tool calls.
+
+## Screenshots and logs
+
+Responses: [../screenshots/06-shopping-advisor-responses.png](../screenshots/06-shopping-advisor-responses.png). Terminal tool logs: [../screenshots/06-shopping-advisor-tool-logs.png](../screenshots/06-shopping-advisor-tool-logs.png). Full text: [../live-test-logs/06-shopping-advisor.md](../live-test-logs/06-shopping-advisor.md).
+
+![Assignment 06 responses](../screenshots/06-shopping-advisor-responses.png)
+
+![Assignment 06 tool logs](../screenshots/06-shopping-advisor-tool-logs.png)

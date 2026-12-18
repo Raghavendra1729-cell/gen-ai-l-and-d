@@ -1,7 +1,3 @@
-/**
- * Starter monthly expense records and budget (all amounts in INR).
- * Kept frozen so read-only tools never mutate baseline starter data.
- */
 export const INITIAL_EXPENSES = Object.freeze([
   Object.freeze({ id: 1, category: "food", amount: 450 }),
   Object.freeze({ id: 2, category: "travel", amount: 1200 }),
@@ -18,10 +14,6 @@ export const INITIAL_EXPENSES = Object.freeze([
 export const MONTHLY_BUDGET = 20000;
 export const CURRENCY = "INR";
 
-/**
- * Creates a fresh mutable in-memory store cloned from starter data.
- * Changes made via the bonus add_expense tool persist only in memory and reset on restart.
- */
 export function createExpenseStore(
   initialExpenses = INITIAL_EXPENSES,
   monthlyBudget = MONTHLY_BUDGET

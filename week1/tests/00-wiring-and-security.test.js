@@ -42,7 +42,7 @@ describe("Shared Helpers, Security & Real Gemini Wire-Schema Verification", () =
     assert.equal(extractTextFromContent(null), "");
     assert.equal(extractTextFromContent(undefined), "");
 
-    // Gemini 2.5 thought parts map to { thought: true, type: "text", text: "..." }
+    // thought parts should be skipped
     const mixedBlocks = [
       { thought: true, type: "text", text: "INTERNAL CHAIN OF THOUGHT" },
       { type: "reasoning", text: "HIDDEN REASONING" },
@@ -51,7 +51,7 @@ describe("Shared Helpers, Security & Real Gemini Wire-Schema Verification", () =
     ];
     assert.equal(extractTextFromContent(mixedBlocks), "Visible final answer.");
 
-    // extractModelText must inspect content array before AIMessage.text getter
+    // read the content array first
     const fakeAiMessage = {
       content: mixedBlocks,
       get text() {
@@ -61,7 +61,7 @@ describe("Shared Helpers, Security & Real Gemini Wire-Schema Verification", () =
     assert.equal(extractModelText(fakeAiMessage), "Visible final answer.");
     assert.equal(extractModelText({ text: "  Direct SDK text  " }), "Direct SDK text");
 
-    // Trailing tool message must NOT fall back to earlier preamble
+    // last message is a tool message, so no final text
     assert.equal(
       extractFinalAgentText({
         messages: [
@@ -72,7 +72,7 @@ describe("Shared Helpers, Security & Real Gemini Wire-Schema Verification", () =
       ""
     );
 
-    // Terminal AI message with pending tool_calls must NOT be returned as final text
+    // last AI message still has tool_calls, so no final text
     assert.equal(
       extractFinalAgentText({
         messages: [
@@ -82,7 +82,7 @@ describe("Shared Helpers, Security & Real Gemini Wire-Schema Verification", () =
       ""
     );
 
-    // Clean terminal AI message returns visible text only
+    // normal final AI message
     assert.equal(
       extractFinalAgentText({
         messages: [

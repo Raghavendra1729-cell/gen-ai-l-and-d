@@ -1,7 +1,3 @@
-/**
- * Fictional store product catalog for Assignment 06.
- * All store prices are in INR. Kept immutable.
- */
 export const products = Object.freeze([
   Object.freeze({
     id: 1,
