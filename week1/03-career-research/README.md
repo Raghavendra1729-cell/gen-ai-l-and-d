@@ -1,4 +1,4 @@
-# Assignment 03 — AI Career Research Assistant
+# Assignment 03 - AI Career Research Assistant
 
 Search-enabled LangChain agent (`createAgent()` + `ChatGoogle` + `TavilySearch`) that researches live job market requirements and creates a grounded preparation roadmap.
 

@@ -8,7 +8,7 @@ import {
 } from "../01-customer-support/src/policies.js";
 import { postJson, withTestServer } from "./helpers.js";
 
-describe("Assignment 01 — AI Customer Support Assistant", () => {
+describe("Assignment 01 - AI Customer Support Assistant", () => {
   it("contains all 4 official company policies and neutralizes closing-tag breakout", () => {
     const system = buildSupportSystemInstruction();
     for (const policy of COMPANY_POLICIES) {

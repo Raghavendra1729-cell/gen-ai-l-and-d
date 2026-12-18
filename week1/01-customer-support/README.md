@@ -1,4 +1,4 @@
-# Assignment 01 — AI Customer Support Assistant
+# Assignment 01 - AI Customer Support Assistant
 
 Express backend built with the native **Google Gemini SDK (`@google/genai`)** that drafts empathetic, policy-grounded e-commerce support replies.
 

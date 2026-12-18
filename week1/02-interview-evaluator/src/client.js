@@ -5,7 +5,7 @@ import { buildEvaluatorSystemPrompt, buildEvaluatorUserPrompt } from "./rubric.j
 
 /**
  * Creates a reusable LangChain ChatGoogle evaluator service using llm.invoke().
- * No agent is used here — evaluation is a direct structured model invocation.
+ * No agent is used here - evaluation is a direct structured model invocation.
  */
 export function createInterviewEvaluatorService() {
   requireEnv(["GEMINI_API_KEY"]);

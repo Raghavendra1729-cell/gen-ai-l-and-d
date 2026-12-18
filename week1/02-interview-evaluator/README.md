@@ -1,4 +1,4 @@
-# Assignment 02 — AI Interview Feedback System
+# Assignment 02 - AI Interview Feedback System
 
 Express backend built with **LangChain (`@langchain/google` `ChatGoogle`)** using `llm.invoke()` to evaluate technical interview answers against a clear 0–10 rubric.
 
@@ -21,7 +21,7 @@ npm run start:02       # Starts on http://localhost:3002
     - `difficulty` (string, required)
     - `question` (string, required)
     - `candidateAnswer` (string, required)
-    - `referenceAnswer` (string, optional **Bonus** — evaluates candidate answer against this benchmark)
+    - `referenceAnswer` (string, optional **Bonus** - evaluates candidate answer against this benchmark)
   - **Success (`200`):** `{ "response": "Score: ...\nVerdict: ...\nStrengths: ...\nMissing concepts: ...\nImproved answer: ...\nFollow-up: ..." }`
   - **Validation error (`400`)** / **Upstream error (`502`)**
 

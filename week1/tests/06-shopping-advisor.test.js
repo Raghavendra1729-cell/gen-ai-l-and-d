@@ -11,7 +11,7 @@ import {
 import { createShoppingCustomTools } from "../06-shopping-advisor/src/tools.js";
 import { postJson, withTestServer } from "./helpers.js";
 
-describe("Assignment 06 — AI Shopping Advisor and Market Comparison Agent", () => {
+describe("Assignment 06 - AI Shopping Advisor and Market Comparison Agent", () => {
   it("parses RAM safely and handles accessories without RAM", () => {
     assert.equal(parseRamGB("16GB"), 16);
     assert.equal(parseRamGB("8 GB"), 8);

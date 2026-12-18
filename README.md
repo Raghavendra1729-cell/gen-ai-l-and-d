@@ -1,4 +1,4 @@
-# GenAI L&D — AI Engineering Assignments
+# GenAI L&D - AI Engineering Assignments
 
 Weekly AI Engineering assignments built with Node.js, Express, Google Gemini SDK (`@google/genai`), LangChain (`@langchain/google`, `langchain`), Tavily Search (`@langchain/tavily`), and Zod.
 

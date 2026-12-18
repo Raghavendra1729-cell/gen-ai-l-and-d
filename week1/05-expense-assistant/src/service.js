@@ -1,6 +1,6 @@
 /**
  * Deterministic JavaScript financial calculations for Assignment 05.
- * All arithmetic happens in JavaScript — never delegated to LLM estimation.
+ * All arithmetic happens in JavaScript - never delegated to LLM estimation.
  */
 
 const MAX_EXPENSE_RECORDS = 500;

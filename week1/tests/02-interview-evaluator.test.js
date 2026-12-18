@@ -7,7 +7,7 @@ import {
 } from "../02-interview-evaluator/src/rubric.js";
 import { postJson, withTestServer } from "./helpers.js";
 
-describe("Assignment 02 — AI Interview Feedback System", () => {
+describe("Assignment 02 - AI Interview Feedback System", () => {
   it("isolates all user fields against XML tag breakout and supports optional reference answers", () => {
     const system = buildEvaluatorSystemPrompt();
     assert.ok(system.includes("<untrusted_candidate_answer>"));
@@ -22,7 +22,7 @@ describe("Assignment 02 — AI Interview Feedback System", () => {
       referenceAnswer: "A closure is a function bundled with its lexical environment.",
     });
 
-    // Only the real wrapper closing tag should exist — injected tags are escaped
+    // Only the real wrapper closing tag should exist - injected tags are escaped
     assert.equal(promptWithRef.split("</untrusted_candidate_answer>").length, 2);
     assert.equal(promptWithRef.split("<reference_answer>").length, 2);
 

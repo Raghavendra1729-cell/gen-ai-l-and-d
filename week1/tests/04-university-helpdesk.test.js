@@ -6,7 +6,7 @@ import { lookupUniversityInformation } from "../04-university-helpdesk/src/looku
 import { createUniversityInfoTool } from "../04-university-helpdesk/src/tools.js";
 import { postJson, withTestServer } from "./helpers.js";
 
-describe("Assignment 04 — AI University Helpdesk Agent", () => {
+describe("Assignment 04 - AI University Helpdesk Agent", () => {
   it("looks up all 6 topics with case, punctuation, and phrase alias normalization", () => {
     const attendance = lookupUniversityInformation("  ATTENDANCE ");
     assert.equal(attendance.found, true);

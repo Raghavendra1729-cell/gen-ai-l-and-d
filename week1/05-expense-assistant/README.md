@@ -1,4 +1,4 @@
-# Assignment 05 — AI Smart Expense Assistant
+# Assignment 05 - AI Smart Expense Assistant
 
 Multi-tool LangChain agent (`createAgent()` + `ChatGoogle`) combining deterministic JavaScript financial calculations (in INR) with grounded budgeting guidance.
 

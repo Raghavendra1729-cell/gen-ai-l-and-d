@@ -1,4 +1,4 @@
-# AI Engineering — Week 1 Assignments (01–06)
+# AI Engineering - Week 1 Assignments (01–06)
 
 Complete Node.js + Express backend implementations for all six Week 1 AI Engineering assignments (including all optional bonus challenges), built with ES modules, strict Zod boundary validation, prompt-injection isolation, deterministic JavaScript business logic, automated unit/wire-schema tests, and verified live acceptance tests.
 
@@ -6,7 +6,7 @@ Complete Node.js + Express backend implementations for all six Week 1 AI Enginee
 
 | # | Folder | Endpoint | Default Port | Core Tech | Bonus Included | Live Tests |
 | --- | --- | --- | ---: | --- | --- | ---: |
-| 01 | [01-customer-support/](01-customer-support/README.md) | `POST /support/reply` | `3001` | Native `@google/genai` SDK | — | **6/6 PASS** |
+| 01 | [01-customer-support/](01-customer-support/README.md) | `POST /support/reply` | `3001` | Native `@google/genai` SDK | - | **6/6 PASS** |
 | 02 | [02-interview-evaluator/](02-interview-evaluator/README.md) | `POST /interview/evaluate` | `3002` | LangChain `ChatGoogle` (`llm.invoke`) | Optional `referenceAnswer` evaluation | **7/7 PASS** |
 | 03 | [03-career-research/](03-career-research/README.md) | `POST /career/analyze` | `3003` | LangChain `createAgent()` + `@langchain/tavily` | Optional `weeksAvailable` roadmap adaptation | **5/5 PASS** |
 | 04 | [04-university-helpdesk/](04-university-helpdesk/README.md) | `POST /helpdesk/chat` | `3004` | Custom `tool()` + Zod + `createAgent()` | Punctuation/phrase alias normalization & tool logs | **6/6 PASS** |
@@ -16,8 +16,8 @@ Complete Node.js + Express backend implementations for all six Week 1 AI Enginee
 ## Prerequisites
 
 - **Node.js 20+** (verified on Node 24)
-- **Gemini API Key** (`GEMINI_API_KEY`) — required for all 6 assignments
-- **Tavily API Key** (`TAVILY_API_KEY`) — required for Assignments 03 and 06
+- **Gemini API Key** (`GEMINI_API_KEY`) - required for all 6 assignments
+- **Tavily API Key** (`TAVILY_API_KEY`) - required for Assignments 03 and 06
 
 ## Quick Setup
 
@@ -60,25 +60,25 @@ npm run test:live -- --only 04
 
 All screenshots below were captured from live runs against `gemini-3.5-flash-lite` (and live Tavily Search for Assignments 03 & 06) with all secrets excluded.
 
-### Assignment 01 — AI Customer Support Assistant (`6/6 PASS`)
+### Assignment 01 - AI Customer Support Assistant (`6/6 PASS`)
 ![Assignment 01 Live Responses](screenshots/01-customer-support-responses.png)
 
-### Assignment 02 — AI Interview Feedback System (`7/7 PASS`)
+### Assignment 02 - AI Interview Feedback System (`7/7 PASS`)
 ![Assignment 02 Live Responses](screenshots/02-interview-evaluator-responses.png)
 
-### Assignment 03 — AI Career Research Assistant (`5/5 PASS`)
+### Assignment 03 - AI Career Research Assistant (`5/5 PASS`)
 ![Assignment 03 Live Responses](screenshots/03-career-research-responses.png)
 ![Assignment 03 Agent Tool Execution Logs](screenshots/03-career-research-tool-logs.png)
 
-### Assignment 04 — AI University Helpdesk Agent (`6/6 PASS`)
+### Assignment 04 - AI University Helpdesk Agent (`6/6 PASS`)
 ![Assignment 04 Live Responses](screenshots/04-university-helpdesk-responses.png)
 ![Assignment 04 Agent Tool Execution Logs](screenshots/04-university-helpdesk-tool-logs.png)
 
-### Assignment 05 — AI Smart Expense Assistant (`8/8 PASS`)
+### Assignment 05 - AI Smart Expense Assistant (`8/8 PASS`)
 ![Assignment 05 Live Responses](screenshots/05-expense-assistant-responses.png)
 ![Assignment 05 Agent Tool Execution Logs](screenshots/05-expense-assistant-tool-logs.png)
 
-### Assignment 06 — AI Shopping Advisor & Market Comparison Agent (`7/7 PASS`)
+### Assignment 06 - AI Shopping Advisor & Market Comparison Agent (`7/7 PASS`)
 ![Assignment 06 Live Responses](screenshots/06-shopping-advisor-responses.png)
 ![Assignment 06 Agent Tool Execution Logs](screenshots/06-shopping-advisor-tool-logs.png)
 

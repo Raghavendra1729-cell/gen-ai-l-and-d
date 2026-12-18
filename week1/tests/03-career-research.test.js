@@ -9,7 +9,7 @@ import {
 } from "../03-career-research/src/prompt.js";
 import { postJson, withTestServer } from "./helpers.js";
 
-describe("Assignment 03 — AI Career Research Assistant", () => {
+describe("Assignment 03 - AI Career Research Assistant", () => {
   it("extracts only the final AI message text and logs tool activity safely", () => {
     const agentOutput = {
       messages: [

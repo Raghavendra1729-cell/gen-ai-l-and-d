@@ -12,7 +12,7 @@ import {
 import { createExpenseTools } from "../05-expense-assistant/src/tools.js";
 import { postJson, withTestServer } from "./helpers.js";
 
-describe("Assignment 05 — AI Smart Expense Assistant", () => {
+describe("Assignment 05 - AI Smart Expense Assistant", () => {
   it("matches every exact reference value from the assignment specification", () => {
     const store = createExpenseStore();
 

@@ -1,4 +1,4 @@
-# Assignment 04 — AI University Helpdesk Agent
+# Assignment 04 - AI University Helpdesk Agent
 
 LangChain agent (`createAgent()` + `ChatGoogle`) powered by a single custom Zod-validated tool (`get_university_information`) that retrieves internal university policies without guessing or calling Tavily.
 

@@ -10,7 +10,7 @@ export function buildCareerSystemPrompt() {
     "- You MUST use the Tavily web search tool to research current job market requirements for the candidate's target role, experience level, and location BEFORE making market claims.",
     `- Run concise, targeted queries (e.g., '<targetRole> skills requirements <experienceLevel> <location> ${currentYear}'). Limit yourself to at most 3 focused searches.`,
     "- Prioritize recent, credible job boards, engineering career guides, and hiring market reports.",
-    "- If the search tool returns an error (such as authentication, rate-limit, or network failure), do NOT retry repeatedly — stop searching immediately and clearly disclose the search failure in your response without fabricating findings or URLs.",
+    "- If the search tool returns an error (such as authentication, rate-limit, or network failure), do NOT retry repeatedly - stop searching immediately and clearly disclose the search failure in your response without fabricating findings or URLs.",
     "- Do NOT fabricate job vacancies, salary numbers, market statistics, or source URLs.",
     "- Only include source URLs that were ACTUALLY returned by your search tool calls.",
     "- If search returns insufficient evidence, explicitly disclose that limitation instead of inventing market findings or links.",

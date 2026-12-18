@@ -1,4 +1,4 @@
-# Assignment 06 — AI Shopping Advisor and Market Comparison Agent
+# Assignment 06 - AI Shopping Advisor and Market Comparison Agent
 
 Hybrid LangChain agent (`createAgent()` + `ChatGoogle`) integrating deterministic internal store catalog tools with external **Tavily Search** for market price comparisons.
 
@@ -13,11 +13,11 @@ npm run start:06       # Starts on http://localhost:3006
 
 ## Registered Tools
 
-1. `search_product` (Custom) — looks up a store product's price (INR), specs, and stock
-2. `filter_products` (Custom) — deterministic filter by `category`, inclusive `maxPrice`, and optional `minRamGB` (returns stock metadata so out-of-stock products are disclosed but never recommended as immediately purchasable)
-3. `check_stock` (Custom) — returns exact availability status for a product
-4. `calculate_bundle_cost` (Custom **Bonus**) — calculates combined INR cost of multiple selected items & quantities, checks stock sufficiency, and verifies budget fit
-5. `TavilySearch` (External) — used only for external online price research/comparisons (never for routine store lookups); model/SKU uncertainty is explicitly disclosed alongside retrieved URLs
+1. `search_product` (Custom) - looks up a store product's price (INR), specs, and stock
+2. `filter_products` (Custom) - deterministic filter by `category`, inclusive `maxPrice`, and optional `minRamGB` (returns stock metadata so out-of-stock products are disclosed but never recommended as immediately purchasable)
+3. `check_stock` (Custom) - returns exact availability status for a product
+4. `calculate_bundle_cost` (Custom **Bonus**) - calculates combined INR cost of multiple selected items & quantities, checks stock sufficiency, and verifies budget fit
+5. `TavilySearch` (External) - used only for external online price research/comparisons (never for routine store lookups); model/SKU uncertainty is explicitly disclosed alongside retrieved URLs
 
 ## API Endpoint
 
