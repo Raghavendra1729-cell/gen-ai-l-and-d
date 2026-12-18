@@ -82,6 +82,8 @@ All screenshots below were captured from live runs against `gemini-3.5-flash-lit
 ![Assignment 06 Live Responses](screenshots/06-shopping-advisor-responses.png)
 ![Assignment 06 Agent Tool Execution Logs](screenshots/06-shopping-advisor-tool-logs.png)
 
+The full request and response text of every live test, plus the terminal tool-execution lines for the agents, are saved in [live-test-logs/](live-test-logs/).
+
 ## Architecture & Security Highlights
 
 - **Consistent API Contract:** Valid requests return `HTTP 200` with `{ "response": "<non-empty text>" }`. Validation failures return `HTTP 400` before any paid model call. Upstream/empty-response failures return a generic `HTTP 502` without leaking stack traces or API keys.
