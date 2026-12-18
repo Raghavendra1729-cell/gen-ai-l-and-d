@@ -87,3 +87,7 @@ Responses: [../screenshots/05-expense-assistant-responses.png](../screenshots/05
 ![Assignment 05 responses](../screenshots/05-expense-assistant-responses.png)
 
 ![Assignment 05 tool logs](../screenshots/05-expense-assistant-tool-logs.png)
+
+## Demo
+
+--video--

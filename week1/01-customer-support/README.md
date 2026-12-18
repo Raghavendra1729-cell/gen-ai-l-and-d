@@ -82,3 +82,7 @@ curl -s -X POST http://localhost:3001/support/reply \
 Responses for all six requests are in [../screenshots/01-customer-support-responses.png](../screenshots/01-customer-support-responses.png). The full text is in [../live-test-logs/01-customer-support.md](../live-test-logs/01-customer-support.md).
 
 ![Assignment 01 responses](../screenshots/01-customer-support-responses.png)
+
+## Demo
+
+--video--

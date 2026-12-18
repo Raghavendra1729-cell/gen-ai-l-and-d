@@ -91,3 +91,7 @@ curl -s -X POST http://localhost:3002/interview/evaluate \
 Responses are in [../screenshots/02-interview-evaluator-responses.png](../screenshots/02-interview-evaluator-responses.png). The full text is in [../live-test-logs/02-interview-evaluator.md](../live-test-logs/02-interview-evaluator.md).
 
 ![Assignment 02 responses](../screenshots/02-interview-evaluator-responses.png)
+
+## Demo
+
+--video--

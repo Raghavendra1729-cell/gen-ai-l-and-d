@@ -81,3 +81,7 @@ Responses: [../screenshots/03-career-research-responses.png](../screenshots/03-c
 ![Assignment 03 responses](../screenshots/03-career-research-responses.png)
 
 ![Assignment 03 tool logs](../screenshots/03-career-research-tool-logs.png)
+
+## Demo
+
+--video--

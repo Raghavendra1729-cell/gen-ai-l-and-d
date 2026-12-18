@@ -90,3 +90,7 @@ Responses: [../screenshots/06-shopping-advisor-responses.png](../screenshots/06-
 ![Assignment 06 responses](../screenshots/06-shopping-advisor-responses.png)
 
 ![Assignment 06 tool logs](../screenshots/06-shopping-advisor-tool-logs.png)
+
+## Demo
+
+--video--
