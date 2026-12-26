@@ -1,0 +1,15 @@
+{
+  "name": "@week2/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./start": "./src/start.js",
+    "./llm": "./src/llm.js",
+    "./http": "./src/http.js",
+    "./validate": "./src/validate.js",
+    "./prompt": "./src/prompt.js",
+    "./api": "./src/api.js",
+    "./ui.css": "./src/ui.css"
+  }
+}

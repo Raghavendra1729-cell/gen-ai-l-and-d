@@ -1,0 +1,43 @@
+{
+  "name": "genai-week-2-assignments",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Week 2 assignments 01 to 03: MERN apps with Gemini",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "workspaces": [
+    "shared",
+    "01-study-plan/server",
+    "01-study-plan/client",
+    "02-interview-prep/server",
+    "02-interview-prep/client",
+    "03-project-reviewer/server",
+    "03-project-reviewer/client"
+  ],
+  "scripts": {
+    "server:01": "node 01-study-plan/server/src/server.js",
+    "client:01": "npm run dev -w 01-study-plan/client",
+    "server:02": "node 02-interview-prep/server/src/server.js",
+    "client:02": "npm run dev -w 02-interview-prep/client",
+    "server:03": "node 03-project-reviewer/server/src/server.js",
+    "client:03": "npm run dev -w 03-project-reviewer/client",
+    "build": "npm run build --workspaces --if-present",
+    "test": "node --test tests/*.test.js",
+    "test:live": "node scripts/run-live-tests.mjs"
+  },
+  "dependencies": {
+    "@langchain/google": "^0.2.18",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongoose": "^9.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.1.0",
+    "mongodb-memory-server": "^10.4.0",
+    "vite": "^7.2.0"
+  }
+}

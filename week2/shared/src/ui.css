@@ -1,0 +1,139 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f5f1;
+  color: #22252b;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+h1 {
+  font-size: 28px;
+  margin: 0 0 4px;
+}
+h2 {
+  font-size: 19px;
+  margin: 0 0 12px;
+}
+h3 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+.intro {
+  color: #5a5f69;
+  margin: 0 0 20px;
+}
+nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+nav button[aria-current="page"] {
+  background: #1d5c4d;
+  color: #fff;
+}
+section,
+.card {
+  background: #fff;
+  border: 1px solid #dfddd5;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 9px 11px;
+  border: 1px solid #bfc3c9;
+  border-radius: 7px;
+  width: 100%;
+  background: #fff;
+  color: inherit;
+}
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 9px 15px;
+  border: 1px solid #1d5c4d;
+  border-radius: 7px;
+  background: #fff;
+  color: #1d5c4d;
+  cursor: pointer;
+}
+button.primary {
+  background: #1d5c4d;
+  color: #fff;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 3px solid #e0a53a;
+  outline-offset: 1px;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0 14px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #f6f5f1;
+  border-radius: 7px;
+  padding: 14px;
+  margin: 10px 0;
+}
+.meta {
+  color: #5a5f69;
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+.tag {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: #e8e5da;
+}
+.tag.done {
+  background: #d6ebe3;
+  color: #174a3e;
+}
+.error {
+  background: #fdeceb;
+  color: #8f1f17;
+  border-radius: 7px;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+}
+.notice {
+  background: #d6ebe3;
+  color: #174a3e;
+  border-radius: 7px;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+}
