@@ -55,6 +55,8 @@ button:disabled {
   margin: 14px 0 0;
   padding: 0;
   display: grid;
+  /* without this a long title makes the list wider than the sidebar */
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
 }
 .sidebar li {

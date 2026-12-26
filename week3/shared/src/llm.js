@@ -1,6 +1,14 @@
 import { ChatGoogle } from "@langchain/google";
 import { HttpError } from "./http.js";
 
+// Gemini also sends text when it was cut off (MAX_TOKENS) or blocked (SAFETY).
+// Half an answer must not be saved, so only a normal stop counts.
+export function readReply(message) {
+  const reason = message.response_metadata?.finish_reason;
+  if (reason && reason !== "STOP") throw new Error(`Gemini stopped early: ${reason}`);
+  return message.text;
+}
+
 // The model remembers nothing between calls. Whatever it should know has to be in `messages`.
 export function createChatModel() {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
@@ -18,7 +26,7 @@ export function createChatModel() {
 
   return async function generate(messages) {
     const reply = await llm.invoke(messages, { signal: AbortSignal.timeout(60_000) });
-    return reply.text;
+    return readReply(reply);
   };
 }
 

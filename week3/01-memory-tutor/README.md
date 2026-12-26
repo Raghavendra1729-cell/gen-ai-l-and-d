@@ -53,7 +53,8 @@ Because saving is the last step, a failed call leaves the history as it was, and
 | Ask B after clearing A | B still says Python |
 | Restart the server | All chats are empty |
 | Bad ID, empty prompt | 400 |
-| Model error or empty answer | 502, history unchanged |
+| Gemini fails | 502 |
+| History after a failed, empty or cut off answer (npm test) | Unchanged |
 
 Real responses: [live-test-logs/01-memory-tutor.md](../live-test-logs/01-memory-tutor.md)
 
@@ -61,6 +62,7 @@ Real responses: [live-test-logs/01-memory-tutor.md](../live-test-logs/01-memory-
 
 - An ID only separates chats. It does not prove who is asking.
 - A Map is in the memory of the Node process, so it ends with the process.
+- If a chat is cleared while its answer is still being written, that last turn is saved after the clear.
 - Every turn adds two messages and nothing removes them, so a list can grow without end.
 
 ## Demo

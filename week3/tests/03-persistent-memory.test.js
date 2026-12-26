@@ -125,6 +125,25 @@ test("a failed write after the answer gives 500, not a success", async (t) => {
   assert.equal((await chat("a", "hi")).status, 500);
 });
 
+test("a turn that is saved only by half is removed again", async () => {
+  await chat("a", "first");
+  // MongoDB itself refuses the second document of the turn, the first one is already written
+  await mongoose.connection.db.command({
+    collMod: "messages",
+    validator: { content: { $ne: "refused answer" } },
+  });
+  model.reply = "refused answer";
+  assert.equal((await chat("a", "second")).status, 500);
+  await mongoose.connection.db.command({ collMod: "messages", validator: {} });
+
+  const { body } = await server.request("GET", "/api/conversations/a/messages");
+  assert.deepEqual(body.messages.map((message) => message.content), ["first", "fake answer"]);
+});
+
+test("a broken URL gives 400", async () => {
+  assert.equal((await server.request("GET", "/api/conversations/%E0%A4%A/messages")).status, 400);
+});
+
 // keep this one last, it takes the database away
 test("a database that is down gives 500 and the model is not called", async () => {
   await mongoose.disconnect();

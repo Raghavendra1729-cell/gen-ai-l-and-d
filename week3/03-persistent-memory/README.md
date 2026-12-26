@@ -39,7 +39,7 @@ After a good answer:
 2. `insertMany` saves the question and the answer.
 3. Only then the client gets 200.
 
-These are two separate writes and not one atomic step. If the second one fails, there can be a conversation without that turn. The client gets 500 and can send it again. A MongoDB transaction would fix this, but it needs a replica set.
+These are separate writes and not one atomic step. MongoDB can also save the question and then fail on the answer. In that case the saved half is deleted again, so a retry does not send the question twice. The client gets 500. A new conversation can then be in the list with no messages. If the database is gone, this cleanup can fail too. A MongoDB transaction would fix all of it, but it needs a replica set.
 
 ## Tests
 
@@ -52,8 +52,9 @@ These are two separate writes and not one atomic step. If the second one fails, 
 | List of conversations | Right titles, latest first |
 | Messages of a known and an unknown ID | In order, 404 |
 | Bad ID or empty prompt | 400 |
-| Model error | 502, nothing saved |
-| Database down | 500, Gemini not called |
+| Gemini fails | 502, nothing saved |
+| Only half of a turn can be saved (npm test) | 500, the half is removed |
+| Database down (npm test) | 500, Gemini not called |
 | Refresh the page and open an old chat | All messages are there |
 
 Real responses and the saved records: [live-test-logs/03-persistent-memory.md](../live-test-logs/03-persistent-memory.md)

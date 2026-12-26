@@ -29,6 +29,10 @@ export function attachErrorHandlers(app) {
     if (error.type === "entity.too.large") {
       return res.status(413).json({ error: "The request body is too large." });
     }
+    // other bad requests that Express finds itself, like a broken % code in the URL
+    if (error.status >= 400 && error.status < 500) {
+      return res.status(error.status).json({ error: "The request is not valid." });
+    }
     console.error("[server]", error.name);
     return res.status(500).json({ error: "Something went wrong with the database or server." });
   });

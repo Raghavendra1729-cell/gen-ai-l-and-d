@@ -10,7 +10,7 @@ const only = process.argv.slice(2);
 
 async function tutor() {
   const log = createLog("01-memory-tutor", 4201);
-  const start = () => startServer("01-memory-tutor/src/server.js", 4201);
+  const start = (env) => startServer("01-memory-tutor/src/server.js", 4201, env);
   const chat = (label, conversationId, prompt, expected = 200) =>
     log.step(label, "POST", "/api/tutor/chat", { conversationId, prompt }, expected);
 
@@ -30,6 +30,10 @@ async function tutor() {
     server = await start();
     log.note("The server was stopped and started again here.");
     await chat("Chat B after a restart", "chat-b", "Which language do I prefer?");
+    await server.stop();
+    server = await start({ GEMINI_API_KEY: "wrong-key" });
+    log.note("The server was started again with a wrong Gemini key here, so the next call really fails.");
+    await chat("When Gemini fails", "chat-b", "What is a closure?", 502);
   } finally {
     await server.stop();
   }
@@ -38,12 +42,12 @@ async function tutor() {
 
 async function persistent() {
   const log = createLog("03-persistent-memory", 4203);
-  const start = () => startServer("03-persistent-memory/server/src/server.js", 4203);
+  const start = (env) => startServer("03-persistent-memory/server/src/server.js", 4203, env);
   const connection = await mongoose.createConnection(process.env.MONGO_URI, { dbName: "week3_chat" }).asPromise();
   const run = Date.now();
   const [a, b] = [`demo-a-${run}`, `demo-b-${run}`];
-  const chat = (label, conversationId, prompt) =>
-    log.step(label, "POST", "/api/ai/chat", { conversationId, prompt }, 200);
+  const chat = (label, conversationId, prompt, expected = 200) =>
+    log.step(label, "POST", "/api/ai/chat", { conversationId, prompt }, expected);
   const counts = async () => {
     const conversations = await connection.collection("conversations").countDocuments({ _id: a });
     const messages = await connection.collection("messages").countDocuments({ conversationId: a });
@@ -66,6 +70,13 @@ async function persistent() {
     await log.step("Messages of the first chat", "GET", `/api/conversations/${a}/messages`, undefined, 200);
     await log.step("Unknown conversation", "GET", "/api/conversations/not-here/messages", undefined, 404);
     await log.step("Bad ID", "POST", "/api/ai/chat", { conversationId: "a b", prompt: "hi" }, 400);
+
+    await server.stop();
+    server = await start({ GEMINI_API_KEY: "wrong-key" });
+    log.note("The server was started again with a wrong Gemini key here, so the next call really fails.");
+    await counts();
+    await chat("When Gemini fails", a, "What is a foreign key?", 502);
+    await counts();
 
     const rows = await connection.collection("messages").find({ conversationId: a }).sort({ createdAt: 1, _id: 1 }).limit(2).toArray();
     log.note(["Two of the saved documents:", "", "```json", JSON.stringify([await connection.collection("conversations").findOne({ _id: a }), ...rows], null, 2), "```"].join("\n"));

@@ -52,7 +52,7 @@ Saving messages in a database is not enough either. They help only when the app 
 
 ## Status codes
 
-400 for a bad ID or prompt, 404 for an unknown conversation, 502 when Gemini fails or sends an empty answer, 500 for a database error. Errors look like `{ "error": "short message" }`. A conversation ID is 1 to 100 letters, digits, hyphens or underscores.
+400 for a bad ID or prompt, 404 for an unknown conversation, 502 when Gemini fails or the answer is empty, cut off or blocked, 500 for a database error. Errors look like `{ "error": "short message" }`. A conversation ID is 1 to 100 letters, digits, hyphens or underscores.
 
 ## Tests
 
@@ -62,11 +62,12 @@ npm run test:live           # real Gemini, 03 also needs MongoDB
 npm run test:live -- 01     # only one
 ```
 
-All tests pass. Real requests and responses are in [live-test-logs](live-test-logs/).
+All tests pass. In the test tables, "(npm test)" means the case is only in the offline tests. For the 502 cases I started the server with a wrong Gemini key. Real requests and responses are in [live-test-logs](live-test-logs/).
 
 ## Limits
 
 - **RAM:** in 01 and 02 everything is gone when the server restarts.
 - **IDs are not a login:** anyone who knows a conversation ID can read or continue it. This is only for one person on their own computer.
 - **Two messages at once:** if the same chat gets two questions at the same time, both are answered from the same old history.
+- **Lost connection:** if the connection drops after the server saved the answer, the page shows an error, and sending again repeats the question.
 - **Long chats:** the full history is sent every time, so it gets slower and costs more, and one day it will not fit.

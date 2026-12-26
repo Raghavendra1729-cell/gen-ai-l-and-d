@@ -35,11 +35,15 @@ Run `npm run server:01` and `npm run client:02` from `week3`, then open http://l
 | Ask B about something said in A | B does not know |
 | Go back to A and ask | Old messages are there and A remembers |
 | Reply comes after switching | Goes to the chat that asked (`tests/02-multi-chat-ui.test.js`) |
-| Backend returns 502 | Error shown, no fake answer, question back in the box |
+| Gemini fails, backend returns 502 | Error shown, no fake answer, question back in the box |
 | Empty input | Send is disabled |
 | Refresh | The list is empty, because nothing is saved in the browser |
 
 ## Screenshots
+
+New chat, blank:
+
+![New chat](../screenshots/02-new-chat-blank.png)
 
 Chat A remembers:
 
@@ -48,6 +52,16 @@ Chat A remembers:
 Chat B does not know it:
 
 ![Chat B](../screenshots/02-chat-b-knows-nothing.png)
+
+Gemini fails. The error is shown and the question is back in the box:
+
+![Failed request](../screenshots/02-failed-request.png)
+
+After a refresh the list is empty:
+
+![After refresh](../screenshots/02-after-refresh.png)
+
+The conversation ID that is sent with every request is shown under the title. The two chats have different ones.
 
 ## Three different places
 

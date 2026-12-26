@@ -11,8 +11,8 @@ export async function getHistory(conversationId) {
   return messages.map(({ role, content }) => ({ role, content }));
 }
 
-// Two separate writes, not one atomic step. If the second fails, the conversation exists
-// without this turn, and the client gets a 500 and can send the question again.
+// Separate writes, not one atomic step. If the messages cannot both be saved, the half that was
+// saved is removed again, so the question is not sent twice when the user tries again.
 export async function saveTurn(conversationId, prompt, response) {
   await Conversation.updateOne(
     { _id: conversationId },
@@ -20,10 +20,17 @@ export async function saveTurn(conversationId, prompt, response) {
     { $setOnInsert: { title: prompt.slice(0, TITLE_MAX_LENGTH) } },
     { upsert: true }
   );
-  await Message.insertMany([
-    { conversationId, role: "user", content: prompt },
-    { conversationId, role: "assistant", content: response },
-  ]);
+
+  const turn = [
+    new Message({ conversationId, role: "user", content: prompt }),
+    new Message({ conversationId, role: "assistant", content: response }),
+  ];
+  try {
+    await Message.insertMany(turn);
+  } catch (error) {
+    await Message.deleteMany({ _id: { $in: turn.map((message) => message._id) } });
+    throw error;
+  }
 }
 
 export async function listConversations() {

@@ -10,7 +10,7 @@ Request:
 
 ```json
 {
-  "conversationId": "demo-a-1798318768010",
+  "conversationId": "demo-a-1798320232158",
   "prompt": "I am preparing for a DBMS exam. Explain a primary key in two lines."
 }
 ```
@@ -19,12 +19,12 @@ Response:
 
 ```json
 {
-  "conversationId": "demo-a-1798318768010",
-  "response": "A primary key is a unique label for each row in a database table. It ensures no two rows are exact duplicates and never contains empty values.\n\nExample: In a student table, the Student ID is the primary key because every student has a unique ID, unlike names which can repeat."
+  "conversationId": "demo-a-1798320232158",
+  "response": "A primary key is a column (or set of columns) in a database table that uniquely identifies each row. It ensures that no two rows are identical and does not allow missing (null) values. \n\nExample: In a student table, the `StudentID` column can be the primary key because every student has a unique ID number."
 }
 ```
 
-In MongoDB for demo-a-1798318768010: 1 conversation, 2 messages.
+In MongoDB for demo-a-1798320232158: 1 conversation, 2 messages.
 
 ## Second turn
 
@@ -34,7 +34,7 @@ Request:
 
 ```json
 {
-  "conversationId": "demo-a-1798318768010",
+  "conversationId": "demo-a-1798320232158",
   "prompt": "Give one example of it."
 }
 ```
@@ -43,12 +43,12 @@ Response:
 
 ```json
 {
-  "conversationId": "demo-a-1798318768010",
-  "response": "In a table of products, the Product ID is the primary key. Every item gets a unique ID number, so the system can tell them apart even if they have the exact same name or price."
+  "conversationId": "demo-a-1798320232158",
+  "response": "In a table of employees, the `EmployeeID` can be the primary key because every worker has a unique ID number, and no two people can share the same one."
 }
 ```
 
-In MongoDB for demo-a-1798318768010: 1 conversation, 4 messages.
+In MongoDB for demo-a-1798320232158: 1 conversation, 4 messages.
 
 The server was stopped and started again here.
 
@@ -60,7 +60,7 @@ Request:
 
 ```json
 {
-  "conversationId": "demo-a-1798318768010",
+  "conversationId": "demo-a-1798320232158",
   "prompt": "Which exam am I preparing for?"
 }
 ```
@@ -69,7 +69,7 @@ Response:
 
 ```json
 {
-  "conversationId": "demo-a-1798318768010",
+  "conversationId": "demo-a-1798320232158",
   "response": "You are preparing for a DBMS exam."
 }
 ```
@@ -82,7 +82,7 @@ Request:
 
 ```json
 {
-  "conversationId": "demo-b-1798318768010",
+  "conversationId": "demo-b-1798320232158",
   "prompt": "Which exam am I preparing for?"
 }
 ```
@@ -91,8 +91,8 @@ Response:
 
 ```json
 {
-  "conversationId": "demo-b-1798318768010",
-  "response": "You have not told me which exam you are preparing for in this conversation, so I do not know it."
+  "conversationId": "demo-b-1798320232158",
+  "response": "I do not know which exam you are preparing for, because you have not mentioned it in our conversation yet."
 }
 ```
 
@@ -104,6 +104,16 @@ Response:
 
 ```json
 [
+  {
+    "id": "demo-b-1798320232158",
+    "title": "Which exam am I preparing for?",
+    "updatedAt": "2026-12-26T21:23:56.836Z"
+  },
+  {
+    "id": "demo-a-1798320232158",
+    "title": "I am preparing for a DBMS exam. Explain a primary key in two lines.",
+    "updatedAt": "2026-12-26T21:23:55.942Z"
+  },
   {
     "id": "demo-b-1798318768010",
     "title": "Which exam am I preparing for?",
@@ -117,17 +127,17 @@ Response:
 ]
 ```
 
-The first one in the list is demo-b-1798318768010, the chat used last.
+The first one in the list is demo-b-1798320232158, the chat used last.
 
 ## Messages of the first chat
 
-`GET /api/conversations/demo-a-1798318768010/messages` gave 200 (expected 200)
+`GET /api/conversations/demo-a-1798320232158/messages` gave 200 (expected 200)
 
 Response:
 
 ```json
 {
-  "conversationId": "demo-a-1798318768010",
+  "conversationId": "demo-a-1798320232158",
   "messages": [
     {
       "role": "user",
@@ -135,7 +145,7 @@ Response:
     },
     {
       "role": "assistant",
-      "content": "A primary key is a unique label for each row in a database table. It ensures no two rows are exact duplicates and never contains empty values.\n\nExample: In a student table, the Student ID is the primary key because every student has a unique ID, unlike names which can repeat."
+      "content": "A primary key is a column (or set of columns) in a database table that uniquely identifies each row. It ensures that no two rows are identical and does not allow missing (null) values. \n\nExample: In a student table, the `StudentID` column can be the primary key because every student has a unique ID number."
     },
     {
       "role": "user",
@@ -143,7 +153,7 @@ Response:
     },
     {
       "role": "assistant",
-      "content": "In a table of products, the Product ID is the primary key. Every item gets a unique ID number, so the system can tell them apart even if they have the exact same name or price."
+      "content": "In a table of employees, the `EmployeeID` can be the primary key because every worker has a unique ID number, and no two people can share the same one."
     },
     {
       "role": "user",
@@ -190,34 +200,61 @@ Response:
 }
 ```
 
+The server was started again with a wrong Gemini key here, so the next call really fails.
+
+In MongoDB for demo-a-1798320232158: 1 conversation, 6 messages.
+
+## When Gemini fails
+
+`POST /api/ai/chat` gave 502 (expected 502)
+
+Request:
+
+```json
+{
+  "conversationId": "demo-a-1798320232158",
+  "prompt": "What is a foreign key?"
+}
+```
+
+Response:
+
+```json
+{
+  "error": "The AI service failed. Please try again."
+}
+```
+
+In MongoDB for demo-a-1798320232158: 1 conversation, 6 messages.
+
 Two of the saved documents:
 
 ```json
 [
   {
-    "_id": "demo-a-1798318768010",
+    "_id": "demo-a-1798320232158",
     "__v": 0,
-    "createdAt": "2026-12-26T20:59:31.807Z",
+    "createdAt": "2026-12-26T21:23:53.839Z",
     "title": "I am preparing for a DBMS exam. Explain a primary key in two lines.",
-    "updatedAt": "2026-12-26T20:59:34.449Z"
+    "updatedAt": "2026-12-26T21:23:55.942Z"
   },
   {
-    "_id": "6b302ab317b3e40eb51a8dfd",
-    "conversationId": "demo-a-1798318768010",
+    "_id": "6b303069390e1f7649c36d73",
+    "conversationId": "demo-a-1798320232158",
     "role": "user",
     "content": "I am preparing for a DBMS exam. Explain a primary key in two lines.",
     "__v": 0,
-    "createdAt": "2026-12-26T20:59:31.822Z",
-    "updatedAt": "2026-12-26T20:59:31.822Z"
+    "createdAt": "2026-12-26T21:23:53.853Z",
+    "updatedAt": "2026-12-26T21:23:53.853Z"
   },
   {
-    "_id": "6b302ab317b3e40eb51a8dfe",
-    "conversationId": "demo-a-1798318768010",
+    "_id": "6b303069390e1f7649c36d74",
+    "conversationId": "demo-a-1798320232158",
     "role": "assistant",
-    "content": "A primary key is a unique label for each row in a database table. It ensures no two rows are exact duplicates and never contains empty values.\n\nExample: In a student table, the Student ID is the primary key because every student has a unique ID, unlike names which can repeat.",
+    "content": "A primary key is a column (or set of columns) in a database table that uniquely identifies each row. It ensures that no two rows are identical and does not allow missing (null) values. \n\nExample: In a student table, the `StudentID` column can be the primary key because every student has a unique ID number.",
     "__v": 0,
-    "createdAt": "2026-12-26T20:59:31.823Z",
-    "updatedAt": "2026-12-26T20:59:31.823Z"
+    "createdAt": "2026-12-26T21:23:53.854Z",
+    "updatedAt": "2026-12-26T21:23:53.854Z"
   }
 ]
 ```
