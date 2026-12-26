@@ -5,3 +5,7 @@ node_modules/
 .DS_Store
 *.log
 coverage/
+
+# My demo notes and helper, only on my computer
+DEMO-SCRIPT.md
+demo.sh
