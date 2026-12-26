@@ -74,32 +74,64 @@ Responses and terminal tool logs from the live runs are in [screenshots](screens
 
 01 responses:
 
-![01](screenshots/01-customer-support-responses.png)
+![01-request-6](screenshots/01-request-6.png)
+
+![01-requests-1-5](screenshots/01-requests-1-5.png)
 
 02 responses:
 
-![02](screenshots/02-interview-evaluator-responses.png)
+![02-requests-1-4](screenshots/02-requests-1-4.png)
+
+![02-requests-5-7](screenshots/02-requests-5-7.png)
 
 03 responses and tool logs:
 
-![03](screenshots/03-career-research-responses.png)
+![03-request-5](screenshots/03-request-5.png)
 
-![03 logs](screenshots/03-career-research-tool-logs.png)
+![03-request-6](screenshots/03-request-6.png)
+
+![03-requests-1-2](screenshots/03-requests-1-2.png)
+
+![03-requests-3-4](screenshots/03-requests-3-4.png)
+
+![03-tool-logs-request-6](screenshots/03-tool-logs-request-6.png)
+
+![03-tool-logs-requests-1-3](screenshots/03-tool-logs-requests-1-3.png)
+
+![03-tool-logs-requests-4-5](screenshots/03-tool-logs-requests-4-5.png)
 
 04 responses and tool logs:
 
-![04](screenshots/04-university-helpdesk-responses.png)
+![04-request-7](screenshots/04-request-7.png)
 
-![04 logs](screenshots/04-university-helpdesk-tool-logs.png)
+![04-requests-1-6](screenshots/04-requests-1-6.png)
+
+![04-tool-logs-requests-1-5](screenshots/04-tool-logs-requests-1-5.png)
+
+![04-tool-logs-requests-6-7](screenshots/04-tool-logs-requests-6-7.png)
 
 05 responses and tool logs:
 
-![05](screenshots/05-expense-assistant-responses.png)
+![05-requests-1-5](screenshots/05-requests-1-5.png)
 
-![05 logs](screenshots/05-expense-assistant-tool-logs.png)
+![05-requests-6-8](screenshots/05-requests-6-8.png)
+
+![05-tool-logs-requests-1-3](screenshots/05-tool-logs-requests-1-3.png)
+
+![05-tool-logs-requests-4-6](screenshots/05-tool-logs-requests-4-6.png)
+
+![05-tool-logs-requests-7-8](screenshots/05-tool-logs-requests-7-8.png)
 
 06 responses and tool logs:
 
-![06](screenshots/06-shopping-advisor-responses.png)
+![06-requests-1-5](screenshots/06-requests-1-5.png)
 
-![06 logs](screenshots/06-shopping-advisor-tool-logs.png)
+![06-requests-6-7](screenshots/06-requests-6-7.png)
+
+![06-tool-logs-request-5](screenshots/06-tool-logs-request-5.png)
+
+![06-tool-logs-request-6](screenshots/06-tool-logs-request-6.png)
+
+![06-tool-logs-request-7](screenshots/06-tool-logs-request-7.png)
+
+![06-tool-logs-requests-1-4](screenshots/06-tool-logs-requests-1-4.png)
