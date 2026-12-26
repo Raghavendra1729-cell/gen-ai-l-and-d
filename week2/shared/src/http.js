@@ -34,6 +34,10 @@ export function attachErrorHandlers(app) {
       const message = Object.values(error.errors)[0]?.message ?? "Invalid data.";
       return res.status(400).json({ error: message });
     }
+    // other bad requests that Express finds itself, like a broken % code in the URL
+    if (error.status >= 400 && error.status < 500) {
+      return res.status(error.status).json({ error: "The request is not valid." });
+    }
     console.error("[server]", error.name);
     return res.status(500).json({ error: "Something went wrong with the database or server." });
   });

@@ -57,6 +57,9 @@ test("the rubric is in the system prompt, the student text is only in the user p
 });
 
 test("a submission without code tells the model that there is no code", async () => {
+  for (const codeExcerpt of ["", "  \n", null]) {
+    assert.equal((await addSubmission({ codeExcerpt })).codeExcerpt, "");
+  }
   await draft((await addSubmission({ codeExcerpt: "" }))._id);
   assert.ok(t.model.calls[0].user.includes("No code excerpt was submitted."));
 });

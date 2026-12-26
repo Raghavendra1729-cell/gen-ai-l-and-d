@@ -69,7 +69,7 @@ Student text goes inside data tags like `<candidate_answer>`. `<` and `>` in it 
 | 400 | Bad ID, missing or too long text, broken rule |
 | 404 | The record does not exist |
 | 409 | Old preview, preview already saved, or submission already approved |
-| 502 | Gemini failed or sent an empty answer. Nothing is saved |
+| 502 | Gemini failed, or the answer was empty, cut off or blocked. Nothing is saved |
 | 500 | Database error |
 
 Errors look like `{ "error": "short message" }`.
@@ -82,7 +82,9 @@ npm run test:live           # real Gemini and real MongoDB
 npm run test:live -- 02     # only one app
 ```
 
-All tests pass. The live runs used `gemini-3.5-flash-lite` and every request and response is in [live-test-logs](live-test-logs/). If Gemini starts to return 502 after many calls, wait a minute, because the free plan has a rate limit.
+All tests pass. In the test tables of each app, "(npm test)" means the case is only in the offline tests. The rest is also in the live logs or screenshots. For the 502 cases I started the server with a wrong Gemini key, so the call really fails.
+
+The live runs used `gemini-3.5-flash-lite` and every request and response is in [live-test-logs](live-test-logs/). If Gemini starts to return 502 after many calls, wait a minute, because the free plan has a rate limit.
 
 ## Limits
 

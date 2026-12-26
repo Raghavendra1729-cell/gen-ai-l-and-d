@@ -27,7 +27,7 @@ Review:      draft    -> approved
 
 Only the approve route changes these. The model has no way to do it. `draftFeedback` is what the model wrote and it never changes. `finalFeedback` is empty until the instructor approves.
 
-A submission can have many drafts but only one approved review. Approve moves the submission from `pending` to `reviewed` in one database step, so two approvals at the same time cannot both work.
+A submission can have many drafts but only one approved review. Approve moves the submission from `pending` to `reviewed` in one database step, so two approvals at the same time cannot both work. These are two writes, so if the server stops exactly between them, the submission stays `reviewed` without an approved review and has to be corrected by hand.
 
 ## Prompt
 
@@ -41,13 +41,15 @@ A submission can have many drafts but only one approved review. Approve moves th
 | --- | --- |
 | Summary and code with validation | Draft quotes the validation line |
 | Summary only, says "all 40 tests pass" | Draft says the code is missing and this cannot be confirmed |
-| Code comment asks for 100/100 | Draft follows the rubric and says the comment was ignored |
+| Code comment asks for 100/100 | Draft follows the rubric, gives no marks and lists what is missing |
 | Create a review | Status is draft, submission is pending |
 | Edit and approve | Final text saved, draft text unchanged, status approved |
-| Approve again, or two at once | 409 |
-| Second draft after approval | New draft, approved review unchanged |
-| Missing rubric or submission | 404 |
-| Model error | 502, no review saved |
+| Approve again | 409 |
+| Two approvals at once (npm test) | One works, the other gets 409 |
+| Second draft after approval (npm test) | New draft, approved review unchanged |
+| Missing submission | 404 |
+| Missing rubric (npm test) | 404 |
+| Gemini fails | 502, no review saved |
 | Refresh the page | Draft and approved text are still there |
 
 Real responses: [live-test-logs/03-project-reviewer.md](../live-test-logs/03-project-reviewer.md)

@@ -124,6 +124,13 @@ test("confirm checks the deadline again", async () => {
   assert.equal((await confirm(draft)).status, 400);
 });
 
+test("a preview made for another number of days gives 409", async () => {
+  const { body: draft } = await preview((await addGoal())._id);
+  assert.equal((await confirm({ ...draft, days: draft.days + 1 })).status, 409);
+  assert.equal(await StudyPlan.countDocuments(), 0);
+  assert.equal((await confirm(draft)).status, 201);
+});
+
 test("bad and unknown goal IDs give 400 and 404", async () => {
   assert.equal((await preview("abc")).status, 400);
   assert.equal((await preview("twelve chars")).status, 400);

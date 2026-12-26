@@ -18,6 +18,13 @@ function readCriteria(value) {
   return criteria;
 }
 
+// Code is optional, so nothing or only spaces is saved as "". If it is sent it must be text.
+function readCode(value) {
+  if (value === undefined || value === null) return "";
+  if (typeof value === "string" && !value.trim()) return "";
+  return requireText(value, "Code excerpt", 20_000);
+}
+
 export async function listRubrics(_req, res) {
   res.json(await Rubric.find().sort({ createdAt: -1 }));
 }
@@ -42,11 +49,7 @@ export async function createSubmission(req, res) {
   const fields = {
     projectName: requireText(body.projectName, "Project name", 150),
     summary: requireText(body.summary, "Summary", 5000),
-    // code is optional, but if it is sent it must be text
-    codeExcerpt:
-      body.codeExcerpt === undefined || body.codeExcerpt === ""
-        ? ""
-        : requireText(body.codeExcerpt, "Code excerpt", 20_000),
+    codeExcerpt: readCode(body.codeExcerpt),
   };
   if (!(await Rubric.exists({ _id: rubricId }))) throw new HttpError(404, "Rubric not found.");
   res.status(201).json(await Submission.create({ rubricId, ...fields }));

@@ -27,7 +27,7 @@ For each criterion write, in plain text without markdown symbols:
 Criterion: name
 Observation: what the given material shows, quoting a function or line when there is one
 Missing evidence: what cannot be confirmed, or "None"
-Suggestion: one specific improvement`;
+Suggestion: one specific improvement. If the criterion is already met, give a useful next step. Never write "None" here`;
 }
 
 export function buildReviewerPrompt(submission) {

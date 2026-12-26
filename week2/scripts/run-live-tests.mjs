@@ -13,7 +13,7 @@ const dateIn = (days) => new Date(Date.now() + days * 86_400_000).toISOString().
 
 async function studyPlan() {
   const log = createLog("01-study-plan", 4101);
-  const server = await startServer("01-study-plan/server/src/server.js", 4101);
+  let server = await startServer("01-study-plan/server/src/server.js", 4101);
   const plans = () => count("week2_study_plan", "studyplans");
   try {
     const goal = { subject: "React", topics: ["Hooks", "Routing", "Redux"], deadline: dateIn(4), hoursPerDay: 1.5, proficiency: "Beginner" };
@@ -37,6 +37,16 @@ async function studyPlan() {
     await log.step("Preview for 31 days", "POST", "/api/plans/preview", { goalId: far._id }, 400);
     await log.step("Invalid goal ID", "POST", "/api/plans/preview", { goalId: "abc" }, 400);
     await log.step("Unknown goal ID", "POST", "/api/plans/preview", { goalId: UNKNOWN_ID }, 404);
+    const today = await log.step("Goal with a deadline today", "POST", "/api/goals", { ...goal, deadline: dateIn(0) }, 201);
+    await log.step("Preview for a deadline today", "POST", "/api/plans/preview", { goalId: today._id }, 200);
+    await log.step("Confirm blank text", "POST", "/api/plans/confirm", { ...draft, generatedPlan: "   " }, 400);
+
+    await server.stop();
+    server = await startServer("01-study-plan/server/src/server.js", 4101, { GEMINI_API_KEY: "wrong-key" });
+    log.note("The server was started again with a wrong Gemini key here, so the next call really fails.");
+    const before = await plans();
+    await log.step("Preview when Gemini fails", "POST", "/api/plans/preview", { goalId }, 502);
+    log.note(`Plans in MongoDB before: ${before}, after: ${await plans()}.`);
   } finally {
     await server.stop();
   }
@@ -45,7 +55,7 @@ async function studyPlan() {
 
 async function interviewPrep() {
   const log = createLog("02-interview-prep", 4102);
-  const server = await startServer("02-interview-prep/server/src/server.js", 4102);
+  let server = await startServer("02-interview-prep/server/src/server.js", 4102);
   try {
     const topics = ["JavaScript", "React", "browser APIs"];
     const frontend = await log.step("Intermediate profile", "POST", "/api/profiles", { role: "Frontend Developer", experienceLevel: "Intermediate", topics }, 201);
@@ -67,6 +77,15 @@ async function interviewPrep() {
     await log.step("Unknown profile", "POST", "/api/practice/generate", { profileId: UNKNOWN_ID, questionCount: 5 }, 404);
     const history = await log.step("Feedback history", "GET", `/api/profiles/${frontend._id}/reviews`, undefined, 200);
     log.note(`${history.length} reviews were saved for this profile.`);
+
+    await server.stop();
+    server = await startServer("02-interview-prep/server/src/server.js", 4102, { GEMINI_API_KEY: "wrong-key" });
+    log.note("The server was started again with a wrong Gemini key here, so the next call really fails.");
+    const saved = () => Promise.all(["practicesets", "answerreviews"].map((name) => count("week2_interview_prep", name)));
+    const before = await saved();
+    await log.step("Questions when Gemini fails", "POST", "/api/practice/generate", { profileId: frontend._id, questionCount: 5 }, 502);
+    await log.step("Review when Gemini fails", "POST", "/api/practice/review", { profileId: frontend._id, question: "Explain closures.", answer: "A function with its scope." }, 502);
+    log.note(`Practice sets and reviews in MongoDB before: ${before.join(" and ")}, after: ${(await saved()).join(" and ")}.`);
   } finally {
     await server.stop();
   }
@@ -75,7 +94,7 @@ async function interviewPrep() {
 
 async function projectReviewer() {
   const log = createLog("03-project-reviewer", 4103);
-  const server = await startServer("03-project-reviewer/server/src/server.js", 4103);
+  let server = await startServer("03-project-reviewer/server/src/server.js", 4103);
   try {
     const rubric = await log.step("Create the rubric", "POST", "/api/rubrics", {
       title: "Notes API",
@@ -105,6 +124,13 @@ async function projectReviewer() {
     await log.step("Approve again", "PATCH", `/api/reviews/${draft._id}/approve`, approval, 409);
     await log.step("Reviews of the submission after approval", "GET", `/api/submissions/${full._id}/reviews`, undefined, 200);
     await log.step("Unknown submission", "POST", `/api/submissions/${UNKNOWN_ID}/reviews`, undefined, 404);
+
+    await server.stop();
+    server = await startServer("03-project-reviewer/server/src/server.js", 4103, { GEMINI_API_KEY: "wrong-key" });
+    log.note("The server was started again with a wrong Gemini key here, so the next call really fails.");
+    const before = await count("week2_project_reviewer", "reviews");
+    await log.step("Draft when Gemini fails", "POST", `/api/submissions/${bare._id}/reviews`, undefined, 502);
+    log.note(`Reviews in MongoDB before: ${before}, after: ${await count("week2_project_reviewer", "reviews")}.`);
   } finally {
     await server.stop();
   }

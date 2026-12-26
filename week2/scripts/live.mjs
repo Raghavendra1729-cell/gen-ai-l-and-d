@@ -6,8 +6,12 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-export async function startServer(entry, port) {
-  const child = spawn(process.execPath, [entry], { cwd: root, stdio: ["ignore", "pipe", "inherit"] });
+export async function startServer(entry, port, env = {}) {
+  const child = spawn(process.execPath, [entry], {
+    cwd: root,
+    stdio: ["ignore", "pipe", "inherit"],
+    env: { ...process.env, ...env },
+  });
   let exited = false;
   child.on("exit", () => {
     exited = true;

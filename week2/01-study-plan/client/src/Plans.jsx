@@ -40,10 +40,10 @@ export default function Plans({ goals, plans, reload }) {
     setBusy("confirm");
     setError("");
     try {
-      const { goalVersion, previewId } = preview;
+      const { goalVersion, previewId, days } = preview;
       await api("/plans/confirm", {
         method: "POST",
-        body: { goalId, goalVersion, previewId, generatedPlan: draft },
+        body: { goalId, goalVersion, previewId, days, generatedPlan: draft },
       });
       setPreview(null);
       setDraft("");

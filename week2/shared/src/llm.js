@@ -1,6 +1,14 @@
 import { ChatGoogle } from "@langchain/google";
 import { HttpError } from "./http.js";
 
+// Gemini also sends text when it was cut off (MAX_TOKENS) or blocked (SAFETY).
+// Half an answer must not be saved, so only a normal stop counts.
+export function readReply(message) {
+  const reason = message.response_metadata?.finish_reason;
+  if (reason && reason !== "STOP") throw new Error(`Gemini stopped early: ${reason}`);
+  return message.text;
+}
+
 // All three assignments call Gemini through this one function.
 // It takes a system prompt and a user prompt and gives back plain text.
 export function createGenerator({ temperature = 0.4 } = {}) {
@@ -25,7 +33,7 @@ export function createGenerator({ temperature = 0.4 } = {}) {
       ],
       { signal: AbortSignal.timeout(60_000) }
     );
-    return message.text;
+    return readReply(message);
   };
 }
 

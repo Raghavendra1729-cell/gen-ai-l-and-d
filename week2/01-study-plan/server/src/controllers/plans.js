@@ -46,7 +46,7 @@ export function previewPlan(generate) {
 
 // Saves the text the student approved. The model is not called again.
 export async function confirmPlan(req, res) {
-  const { goalId, goalVersion } = req.body ?? {};
+  const { goalId, goalVersion, days: previewDays } = req.body ?? {};
   const generatedPlan = requireText(req.body?.generatedPlan, "Plan text", PLAN_MAX_LENGTH);
   const previewId = readPreviewId(req.body?.previewId);
   if (typeof goalVersion !== "string" || Number.isNaN(Date.parse(goalVersion))) {
@@ -57,7 +57,11 @@ export async function confirmPlan(req, res) {
   if (goal.updatedAt.toISOString() !== goalVersion) {
     throw new HttpError(409, "The goal changed after this preview. Create a new preview.");
   }
-  getSchedule(goal); // the deadline may have passed since the preview
+  // The deadline may have passed since the preview. Also, a preview from yesterday has a day too many.
+  const { days } = getSchedule(goal);
+  if (previewDays !== undefined && previewDays !== days) {
+    throw new HttpError(409, "The number of days left changed after this preview. Create a new preview.");
+  }
 
   try {
     const plan = await StudyPlan.create({

@@ -35,9 +35,9 @@ Response:
   "deadline": "2026-12-30T00:00:00.000Z",
   "hoursPerDay": 1.5,
   "proficiency": "Beginner",
-  "_id": "6b302ab244a9c77043c602c7",
-  "createdAt": "2026-12-26T20:59:30.138Z",
-  "updatedAt": "2026-12-26T20:59:30.138Z",
+  "_id": "6b30303c189a4d056495ee51",
+  "createdAt": "2026-12-26T21:23:08.490Z",
+  "updatedAt": "2026-12-26T21:23:08.490Z",
   "__v": 0
 }
 ```
@@ -50,7 +50,7 @@ Request:
 
 ```json
 {
-  "goalId": "6b302ab244a9c77043c602c7"
+  "goalId": "6b30303c189a4d056495ee51"
 }
 ```
 
@@ -58,12 +58,12 @@ Response:
 
 ```json
 {
-  "goalId": "6b302ab244a9c77043c602c7",
+  "goalId": "6b30303c189a4d056495ee51",
   "days": 5,
   "availableHours": 7.5,
-  "goalVersion": "2026-12-26T20:59:30.138Z",
-  "generatedPlan": "Day 1:\n06:00 PM - 06:15 PM: Introduction to React state and basic component concepts.\n06:15 PM - 07:15 PM: Learn the basics of useState and useEffect hooks with simple examples.\n07:15 PM - 07:30 PM: Practice writing a small component using useState.\n\nDay 2:\n06:00 PM - 06:45 PM: Explore advanced built-in hooks like useContext and useRef.\n06:45 PM - 07:20 PM: Hands-on practice building a custom hook for form input.\n07:20 PM - 07:30 PM: Quick review of all hook concepts covered so far.\n\nDay 3:\n06:00 PM - 06:40 PM: Introduction to React Router and setting up multi-page navigation.\n06:40 PM - 07:20 PM: Practice using dynamic routes, Link, and useNavigate components.\n07:20 PM - 07:30 PM: Debug routing errors and review route configuration.\n\nDay 4:\n06:00 PM - 06:45 PM: Introduction to Redux Toolkit, store configuration, and slices.\n06:45 PM - 07:20 PM: Hands-on practice connecting components to the Redux store using useSelector and useDispatch.\n07:20 PM - 07:30 PM: Review Redux data flow and actions.\n\nDay 5:\n06:00 PM - 06:40 PM: Build a mini project integrating Hooks, Routing, and Redux together.\n06:40 PM - 07:15 PM: Troubleshoot issues, test functionality, and clean up code.\n07:15 PM - 07:30 PM: Final comprehensive revision of Hooks, Routing, and Redux.",
-  "previewId": "ed02e066-3a26-421b-88c3-07eef88e1e88"
+  "goalVersion": "2026-12-26T21:23:08.490Z",
+  "generatedPlan": "Day 1:\n06:00 PM - 06:15 PM: Introduction to React state and basic component lifecycle concepts\n06:15 PM - 07:15 PM: Learn useState and useEffect hooks with simple examples\n07:15 PM - 07:30 PM: Practice writing a basic counter component using hooks\n\nDay 2:\n06:00 PM - 06:20 PM: Explore advanced built-in hooks like useContext and useRef\n06:20 PM - 07:15 PM: Build a small hands-on form validation component using custom or standard hooks\n07:15 PM - 07:30 PM: Review and debug hook dependencies and common pitfalls\n\nDay 3:\n06:00 PM - 06:15 PM: Introduction to single-page application routing concepts\n06:15 PM - 07:15 PM: Learn React Router setup, routes, links, and navigation parameters\n07:15 PM - 07:30 PM: Implement multi-page navigation in a practice app\n\nDay 4:\n06:00 PM - 06:15 PM: Introduction to global state management and Redux architecture\n06:15 PM - 07:15 PM: Set up Redux Toolkit, create slices, and configure the store\n07:15 PM - 07:30 PM: Connect components to the Redux store to read and update state\n\nDay 5:\n06:00 PM - 06:30 PM: Connect Redux actions with asynchronous data flow or advanced routing protection\n06:30 PM - 07:00 PM: Build a mini project integrating hooks, routing, and Redux together\n07:00 PM - 07:30 PM: Comprehensive final revision of all React topics learned",
+  "previewId": "8f152fe2-8684-4a6f-999e-34e65f84a017"
 }
 ```
 
@@ -75,7 +75,7 @@ Request:
 
 ```json
 {
-  "goalId": "6b302ab244a9c77043c602c7"
+  "goalId": "6b30303c189a4d056495ee51"
 }
 ```
 
@@ -83,16 +83,16 @@ Response:
 
 ```json
 {
-  "goalId": "6b302ab244a9c77043c602c7",
+  "goalId": "6b30303c189a4d056495ee51",
   "days": 5,
   "availableHours": 7.5,
-  "goalVersion": "2026-12-26T20:59:30.138Z",
-  "generatedPlan": "Day 1:\n05:00 PM - 05:30 PM: Introduction to React Hooks and useState\n05:30 PM - 06:15 PM: Deep dive into useEffect and dependency arrays\n06:15 PM - 06:30 PM: Hands-on practice building a simple counter and toggle component\n\nDay 2:\n05:00 PM - 05:40 PM: Exploring custom hooks and useRef\n05:40 PM - 06:15 PM: Hands-on practice creating a custom input hook\n06:15 PM - 06:30 PM: Day 2 review of Hooks concepts\n\nDay 3:\n05:00 PM - 05:30 PM: Introduction to React Router and setup\n05:30 PM - 06:10 PM: Dynamic routing, useNavigate, and useParams\n06:10 PM - 06:30 PM: Hands-on practice adding multi-page navigation\n\nDay 4:\n05:00 PM - 05:35 PM: Understanding Redux Toolkit and global state architecture\n05:35 PM - 06:15 PM: Creating slices, actions, and configuring the store\n06:15 PM - 06:30 PM: Hands-on practice connecting a component to Redux state\n\nDay 5:\n05:00 PM - 05:40 PM: Advanced Redux data flow and asynchronous thunks\n05:40 PM - 06:15 PM: Mini project combining Hooks, Routing, and Redux\n06:15 PM - 06:30 PM: Final revision of all topics and Q&A prep",
-  "previewId": "ebbd13e3-2c5e-4467-ab4a-974f0f7e2651"
+  "goalVersion": "2026-12-26T21:23:08.490Z",
+  "generatedPlan": "Day 1:\n05:00 PM - 05:45 PM: Introduction to React Hooks, understanding useState and useEffect basics\n05:45 PM - 06:30 PM: Hands-on practice building a simple counter and data fetcher using basic hooks\n\nDay 2:\n05:00 PM - 05:45 PM: Exploring advanced React Hooks like useContext and custom hooks\n05:45 PM - 06:30 PM: Hands-on practice implementing a theme switcher with useContext\n\nDay 3:\n05:00 PM - 05:45 PM: Introduction to React Router, setting up routes and navigating between pages\n05:45 PM - 06:30 PM: Hands-on practice creating a multi-page layout with dynamic route parameters\n\nDay 4:\n05:00 PM - 05:45 PM: Introduction to Redux Toolkit, store configuration, and actions\n05:45 PM - 06:30 PM: Hands-on practice connecting a React component to the Redux store\n\nDay 5:\n05:00 PM - 05:30 PM: Deep dive into Redux state management with slices and reducers\n05:30 PM - 06:00 PM: Final hands-on integration combining Hooks, Routing, and Redux\n06:00 PM - 06:30 PM: Comprehensive revision of all topics and Q and A self-review",
+  "previewId": "b5a40668-e9c9-460a-9f1e-3de85597c9a3"
 }
 ```
 
-Plans in MongoDB before the previews: 0, after two previews: 0.
+Plans in MongoDB before the previews: 2, after two previews: 2.
 
 ## Confirm the preview
 
@@ -102,12 +102,12 @@ Request:
 
 ```json
 {
-  "goalId": "6b302ab244a9c77043c602c7",
+  "goalId": "6b30303c189a4d056495ee51",
   "days": 5,
   "availableHours": 7.5,
-  "goalVersion": "2026-12-26T20:59:30.138Z",
-  "generatedPlan": "Day 1:\n05:00 PM - 05:30 PM: Introduction to React Hooks and useState\n05:30 PM - 06:15 PM: Deep dive into useEffect and dependency arrays\n06:15 PM - 06:30 PM: Hands-on practice building a simple counter and toggle component\n\nDay 2:\n05:00 PM - 05:40 PM: Exploring custom hooks and useRef\n05:40 PM - 06:15 PM: Hands-on practice creating a custom input hook\n06:15 PM - 06:30 PM: Day 2 review of Hooks concepts\n\nDay 3:\n05:00 PM - 05:30 PM: Introduction to React Router and setup\n05:30 PM - 06:10 PM: Dynamic routing, useNavigate, and useParams\n06:10 PM - 06:30 PM: Hands-on practice adding multi-page navigation\n\nDay 4:\n05:00 PM - 05:35 PM: Understanding Redux Toolkit and global state architecture\n05:35 PM - 06:15 PM: Creating slices, actions, and configuring the store\n06:15 PM - 06:30 PM: Hands-on practice connecting a component to Redux state\n\nDay 5:\n05:00 PM - 05:40 PM: Advanced Redux data flow and asynchronous thunks\n05:40 PM - 06:15 PM: Mini project combining Hooks, Routing, and Redux\n06:15 PM - 06:30 PM: Final revision of all topics and Q&A prep",
-  "previewId": "ebbd13e3-2c5e-4467-ab4a-974f0f7e2651"
+  "goalVersion": "2026-12-26T21:23:08.490Z",
+  "generatedPlan": "Day 1:\n05:00 PM - 05:45 PM: Introduction to React Hooks, understanding useState and useEffect basics\n05:45 PM - 06:30 PM: Hands-on practice building a simple counter and data fetcher using basic hooks\n\nDay 2:\n05:00 PM - 05:45 PM: Exploring advanced React Hooks like useContext and custom hooks\n05:45 PM - 06:30 PM: Hands-on practice implementing a theme switcher with useContext\n\nDay 3:\n05:00 PM - 05:45 PM: Introduction to React Router, setting up routes and navigating between pages\n05:45 PM - 06:30 PM: Hands-on practice creating a multi-page layout with dynamic route parameters\n\nDay 4:\n05:00 PM - 05:45 PM: Introduction to Redux Toolkit, store configuration, and actions\n05:45 PM - 06:30 PM: Hands-on practice connecting a React component to the Redux store\n\nDay 5:\n05:00 PM - 05:30 PM: Deep dive into Redux state management with slices and reducers\n05:30 PM - 06:00 PM: Final hands-on integration combining Hooks, Routing, and Redux\n06:00 PM - 06:30 PM: Comprehensive revision of all topics and Q and A self-review",
+  "previewId": "b5a40668-e9c9-460a-9f1e-3de85597c9a3"
 }
 ```
 
@@ -115,19 +115,19 @@ Response:
 
 ```json
 {
-  "goalId": "6b302ab244a9c77043c602c7",
+  "goalId": "6b30303c189a4d056495ee51",
   "title": "AI plan: React",
-  "generatedPlan": "Day 1:\n05:00 PM - 05:30 PM: Introduction to React Hooks and useState\n05:30 PM - 06:15 PM: Deep dive into useEffect and dependency arrays\n06:15 PM - 06:30 PM: Hands-on practice building a simple counter and toggle component\n\nDay 2:\n05:00 PM - 05:40 PM: Exploring custom hooks and useRef\n05:40 PM - 06:15 PM: Hands-on practice creating a custom input hook\n06:15 PM - 06:30 PM: Day 2 review of Hooks concepts\n\nDay 3:\n05:00 PM - 05:30 PM: Introduction to React Router and setup\n05:30 PM - 06:10 PM: Dynamic routing, useNavigate, and useParams\n06:10 PM - 06:30 PM: Hands-on practice adding multi-page navigation\n\nDay 4:\n05:00 PM - 05:35 PM: Understanding Redux Toolkit and global state architecture\n05:35 PM - 06:15 PM: Creating slices, actions, and configuring the store\n06:15 PM - 06:30 PM: Hands-on practice connecting a component to Redux state\n\nDay 5:\n05:00 PM - 05:40 PM: Advanced Redux data flow and asynchronous thunks\n05:40 PM - 06:15 PM: Mini project combining Hooks, Routing, and Redux\n06:15 PM - 06:30 PM: Final revision of all topics and Q&A prep",
+  "generatedPlan": "Day 1:\n05:00 PM - 05:45 PM: Introduction to React Hooks, understanding useState and useEffect basics\n05:45 PM - 06:30 PM: Hands-on practice building a simple counter and data fetcher using basic hooks\n\nDay 2:\n05:00 PM - 05:45 PM: Exploring advanced React Hooks like useContext and custom hooks\n05:45 PM - 06:30 PM: Hands-on practice implementing a theme switcher with useContext\n\nDay 3:\n05:00 PM - 05:45 PM: Introduction to React Router, setting up routes and navigating between pages\n05:45 PM - 06:30 PM: Hands-on practice creating a multi-page layout with dynamic route parameters\n\nDay 4:\n05:00 PM - 05:45 PM: Introduction to Redux Toolkit, store configuration, and actions\n05:45 PM - 06:30 PM: Hands-on practice connecting a React component to the Redux store\n\nDay 5:\n05:00 PM - 05:30 PM: Deep dive into Redux state management with slices and reducers\n05:30 PM - 06:00 PM: Final hands-on integration combining Hooks, Routing, and Redux\n06:00 PM - 06:30 PM: Comprehensive revision of all topics and Q and A self-review",
   "source": "ai",
-  "previewId": "ebbd13e3-2c5e-4467-ab4a-974f0f7e2651",
-  "_id": "6b302ab544a9c77043c602c8",
-  "createdAt": "2026-12-26T20:59:33.780Z",
-  "updatedAt": "2026-12-26T20:59:33.780Z",
+  "previewId": "b5a40668-e9c9-460a-9f1e-3de85597c9a3",
+  "_id": "6b30303f189a4d056495ee52",
+  "createdAt": "2026-12-26T21:23:11.852Z",
+  "updatedAt": "2026-12-26T21:23:11.852Z",
   "__v": 0
 }
 ```
 
-Plans in MongoDB after confirming: 1.
+Plans in MongoDB after confirming: 3.
 
 ## Confirm the same preview again
 
@@ -137,12 +137,12 @@ Request:
 
 ```json
 {
-  "goalId": "6b302ab244a9c77043c602c7",
+  "goalId": "6b30303c189a4d056495ee51",
   "days": 5,
   "availableHours": 7.5,
-  "goalVersion": "2026-12-26T20:59:30.138Z",
-  "generatedPlan": "Day 1:\n05:00 PM - 05:30 PM: Introduction to React Hooks and useState\n05:30 PM - 06:15 PM: Deep dive into useEffect and dependency arrays\n06:15 PM - 06:30 PM: Hands-on practice building a simple counter and toggle component\n\nDay 2:\n05:00 PM - 05:40 PM: Exploring custom hooks and useRef\n05:40 PM - 06:15 PM: Hands-on practice creating a custom input hook\n06:15 PM - 06:30 PM: Day 2 review of Hooks concepts\n\nDay 3:\n05:00 PM - 05:30 PM: Introduction to React Router and setup\n05:30 PM - 06:10 PM: Dynamic routing, useNavigate, and useParams\n06:10 PM - 06:30 PM: Hands-on practice adding multi-page navigation\n\nDay 4:\n05:00 PM - 05:35 PM: Understanding Redux Toolkit and global state architecture\n05:35 PM - 06:15 PM: Creating slices, actions, and configuring the store\n06:15 PM - 06:30 PM: Hands-on practice connecting a component to Redux state\n\nDay 5:\n05:00 PM - 05:40 PM: Advanced Redux data flow and asynchronous thunks\n05:40 PM - 06:15 PM: Mini project combining Hooks, Routing, and Redux\n06:15 PM - 06:30 PM: Final revision of all topics and Q&A prep",
-  "previewId": "ebbd13e3-2c5e-4467-ab4a-974f0f7e2651"
+  "goalVersion": "2026-12-26T21:23:08.490Z",
+  "generatedPlan": "Day 1:\n05:00 PM - 05:45 PM: Introduction to React Hooks, understanding useState and useEffect basics\n05:45 PM - 06:30 PM: Hands-on practice building a simple counter and data fetcher using basic hooks\n\nDay 2:\n05:00 PM - 05:45 PM: Exploring advanced React Hooks like useContext and custom hooks\n05:45 PM - 06:30 PM: Hands-on practice implementing a theme switcher with useContext\n\nDay 3:\n05:00 PM - 05:45 PM: Introduction to React Router, setting up routes and navigating between pages\n05:45 PM - 06:30 PM: Hands-on practice creating a multi-page layout with dynamic route parameters\n\nDay 4:\n05:00 PM - 05:45 PM: Introduction to Redux Toolkit, store configuration, and actions\n05:45 PM - 06:30 PM: Hands-on practice connecting a React component to the Redux store\n\nDay 5:\n05:00 PM - 05:30 PM: Deep dive into Redux state management with slices and reducers\n05:30 PM - 06:00 PM: Final hands-on integration combining Hooks, Routing, and Redux\n06:00 PM - 06:30 PM: Comprehensive revision of all topics and Q and A self-review",
+  "previewId": "b5a40668-e9c9-460a-9f1e-3de85597c9a3"
 }
 ```
 
@@ -156,7 +156,7 @@ Response:
 
 ## Edit the goal
 
-`PUT /api/goals/6b302ab244a9c77043c602c7` gave 200 (expected 200)
+`PUT /api/goals/6b30303c189a4d056495ee51` gave 200 (expected 200)
 
 Request:
 
@@ -178,7 +178,7 @@ Response:
 
 ```json
 {
-  "_id": "6b302ab244a9c77043c602c7",
+  "_id": "6b30303c189a4d056495ee51",
   "subject": "React",
   "topics": [
     "Hooks",
@@ -188,8 +188,8 @@ Response:
   "deadline": "2026-12-30T00:00:00.000Z",
   "hoursPerDay": 2,
   "proficiency": "Beginner",
-  "createdAt": "2026-12-26T20:59:30.138Z",
-  "updatedAt": "2026-12-26T20:59:33.865Z",
+  "createdAt": "2026-12-26T21:23:08.490Z",
+  "updatedAt": "2026-12-26T21:23:11.875Z",
   "__v": 0
 }
 ```
@@ -202,11 +202,11 @@ Request:
 
 ```json
 {
-  "goalId": "6b302ab244a9c77043c602c7",
+  "goalId": "6b30303c189a4d056495ee51",
   "days": 5,
   "availableHours": 7.5,
-  "goalVersion": "2026-12-26T20:59:30.138Z",
-  "generatedPlan": "Day 1:\n05:00 PM - 05:30 PM: Introduction to React Hooks and useState\n05:30 PM - 06:15 PM: Deep dive into useEffect and dependency arrays\n06:15 PM - 06:30 PM: Hands-on practice building a simple counter and toggle component\n\nDay 2:\n05:00 PM - 05:40 PM: Exploring custom hooks and useRef\n05:40 PM - 06:15 PM: Hands-on practice creating a custom input hook\n06:15 PM - 06:30 PM: Day 2 review of Hooks concepts\n\nDay 3:\n05:00 PM - 05:30 PM: Introduction to React Router and setup\n05:30 PM - 06:10 PM: Dynamic routing, useNavigate, and useParams\n06:10 PM - 06:30 PM: Hands-on practice adding multi-page navigation\n\nDay 4:\n05:00 PM - 05:35 PM: Understanding Redux Toolkit and global state architecture\n05:35 PM - 06:15 PM: Creating slices, actions, and configuring the store\n06:15 PM - 06:30 PM: Hands-on practice connecting a component to Redux state\n\nDay 5:\n05:00 PM - 05:40 PM: Advanced Redux data flow and asynchronous thunks\n05:40 PM - 06:15 PM: Mini project combining Hooks, Routing, and Redux\n06:15 PM - 06:30 PM: Final revision of all topics and Q&A prep"
+  "goalVersion": "2026-12-26T21:23:08.490Z",
+  "generatedPlan": "Day 1:\n05:00 PM - 05:45 PM: Introduction to React Hooks, understanding useState and useEffect basics\n05:45 PM - 06:30 PM: Hands-on practice building a simple counter and data fetcher using basic hooks\n\nDay 2:\n05:00 PM - 05:45 PM: Exploring advanced React Hooks like useContext and custom hooks\n05:45 PM - 06:30 PM: Hands-on practice implementing a theme switcher with useContext\n\nDay 3:\n05:00 PM - 05:45 PM: Introduction to React Router, setting up routes and navigating between pages\n05:45 PM - 06:30 PM: Hands-on practice creating a multi-page layout with dynamic route parameters\n\nDay 4:\n05:00 PM - 05:45 PM: Introduction to Redux Toolkit, store configuration, and actions\n05:45 PM - 06:30 PM: Hands-on practice connecting a React component to the Redux store\n\nDay 5:\n05:00 PM - 05:30 PM: Deep dive into Redux state management with slices and reducers\n05:30 PM - 06:00 PM: Final hands-on integration combining Hooks, Routing, and Redux\n06:00 PM - 06:30 PM: Comprehensive revision of all topics and Q and A self-review"
 }
 ```
 
@@ -251,9 +251,9 @@ Response:
   "deadline": "2026-12-25T00:00:00.000Z",
   "hoursPerDay": 1.5,
   "proficiency": "Beginner",
-  "_id": "6b302ab544a9c77043c602ca",
-  "createdAt": "2026-12-26T20:59:33.884Z",
-  "updatedAt": "2026-12-26T20:59:33.884Z",
+  "_id": "6b30303f189a4d056495ee54",
+  "createdAt": "2026-12-26T21:23:11.889Z",
+  "updatedAt": "2026-12-26T21:23:11.889Z",
   "__v": 0
 }
 ```
@@ -266,7 +266,7 @@ Request:
 
 ```json
 {
-  "goalId": "6b302ab544a9c77043c602ca"
+  "goalId": "6b30303f189a4d056495ee54"
 }
 ```
 
@@ -311,9 +311,9 @@ Response:
   "deadline": "2027-01-25T00:00:00.000Z",
   "hoursPerDay": 1.5,
   "proficiency": "Beginner",
-  "_id": "6b302ab544a9c77043c602cb",
-  "createdAt": "2026-12-26T20:59:33.901Z",
-  "updatedAt": "2026-12-26T20:59:33.901Z",
+  "_id": "6b30303f189a4d056495ee55",
+  "createdAt": "2026-12-26T21:23:11.895Z",
+  "updatedAt": "2026-12-26T21:23:11.895Z",
   "__v": 0
 }
 ```
@@ -326,7 +326,7 @@ Request:
 
 ```json
 {
-  "goalId": "6b302ab544a9c77043c602cb"
+  "goalId": "6b30303f189a4d056495ee55"
 }
 ```
 
@@ -377,3 +377,117 @@ Response:
   "error": "Study goal not found."
 }
 ```
+
+## Goal with a deadline today
+
+`POST /api/goals` gave 201 (expected 201)
+
+Request:
+
+```json
+{
+  "subject": "React",
+  "topics": [
+    "Hooks",
+    "Routing",
+    "Redux"
+  ],
+  "deadline": "2026-12-26",
+  "hoursPerDay": 1.5,
+  "proficiency": "Beginner"
+}
+```
+
+Response:
+
+```json
+{
+  "subject": "React",
+  "topics": [
+    "Hooks",
+    "Routing",
+    "Redux"
+  ],
+  "deadline": "2026-12-26T00:00:00.000Z",
+  "hoursPerDay": 1.5,
+  "proficiency": "Beginner",
+  "_id": "6b30303f189a4d056495ee56",
+  "createdAt": "2026-12-26T21:23:11.902Z",
+  "updatedAt": "2026-12-26T21:23:11.902Z",
+  "__v": 0
+}
+```
+
+## Preview for a deadline today
+
+`POST /api/plans/preview` gave 200 (expected 200)
+
+Request:
+
+```json
+{
+  "goalId": "6b30303f189a4d056495ee56"
+}
+```
+
+Response:
+
+```json
+{
+  "goalId": "6b30303f189a4d056495ee56",
+  "days": 1,
+  "availableHours": 1.5,
+  "goalVersion": "2026-12-26T21:23:11.902Z",
+  "generatedPlan": "Day 1:\n08:00 - 08:30: Introduction to React Hooks and hands-on practice with useState and useEffect\n08:30 - 09:00: Learn React Routing basics and implement simple page navigation\n09:00 - 09:20: Understand Redux fundamentals and state management\n09:20 - 09:30: Short revision of Hooks, Routing, and Redux concepts",
+  "previewId": "0292ef71-f94b-4a7d-89dd-09bbde392fad"
+}
+```
+
+## Confirm blank text
+
+`POST /api/plans/confirm` gave 400 (expected 400)
+
+Request:
+
+```json
+{
+  "goalId": "6b30303c189a4d056495ee51",
+  "days": 5,
+  "availableHours": 7.5,
+  "goalVersion": "2026-12-26T21:23:08.490Z",
+  "generatedPlan": "   ",
+  "previewId": "b5a40668-e9c9-460a-9f1e-3de85597c9a3"
+}
+```
+
+Response:
+
+```json
+{
+  "error": "Plan text is required."
+}
+```
+
+The server was started again with a wrong Gemini key here, so the next call really fails.
+
+## Preview when Gemini fails
+
+`POST /api/plans/preview` gave 502 (expected 502)
+
+Request:
+
+```json
+{
+  "goalId": "6b30303c189a4d056495ee51"
+}
+```
+
+Response:
+
+```json
+{
+  "error": "The AI service failed. Please try again."
+}
+```
+
+Plans in MongoDB before: 3, after: 3.
