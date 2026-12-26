@@ -1,0 +1,14 @@
+{
+  "name": "@week3/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./env": "./src/env.js",
+    "./llm": "./src/llm.js",
+    "./http": "./src/http.js",
+    "./chat": "./src/chat.js",
+    "./api": "./src/api.js",
+    "./ui.css": "./src/ui.css"
+  }
+}

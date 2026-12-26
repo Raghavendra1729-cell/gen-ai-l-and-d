@@ -1,0 +1,58 @@
+=== stateless ===
+
+  chat-a: My preferred language is JavaScript.
+    sent system    (tutor prompt)
+    sent user      My preferred language is JavaScript.
+  tutor: Got it! JavaScript is a fantastic language to learn. Since you mentioned that's your prefe...
+
+  chat-b: Which programming language do I prefer?
+    sent system    (tutor prompt)
+    sent user      Which programming language do I prefer?
+  tutor: You have not told me which programming language you prefer yet in our conversation, so I d...
+
+  chat-a: Which programming language do I prefer?
+    sent system    (tutor prompt)
+    sent user      Which programming language do I prefer?
+  tutor: You haven't told me which programming language you prefer yet in our conversation! Since y...
+
+=== array ===
+
+  chat-a: My preferred language is JavaScript.
+    sent system    (tutor prompt)
+    sent user      My preferred language is JavaScript.
+  tutor: Got it! We will be using JavaScript for our examples. What would you like to learn or prac...
+
+  chat-b: Which programming language do I prefer?
+    sent system    (tutor prompt)
+    sent user      My preferred language is JavaScript.
+    sent assistant Got it! We will be using JavaScript for our examples. What would you like to learn or prac...
+    sent user      Which programming language do I prefer?
+  tutor: You prefer JavaScript!
+
+  chat-a: Which programming language do I prefer?
+    sent system    (tutor prompt)
+    sent user      My preferred language is JavaScript.
+    sent assistant Got it! We will be using JavaScript for our examples. What would you like to learn or prac...
+    sent user      Which programming language do I prefer?
+    sent assistant You prefer JavaScript!
+    sent user      Which programming language do I prefer?
+  tutor: You told me earlier that your preferred language is JavaScript.
+
+=== map ===
+
+  chat-a: My preferred language is JavaScript.
+    sent system    (tutor prompt)
+    sent user      My preferred language is JavaScript.
+  tutor: Got it! JavaScript is a fantastic language to learn. Since your preferred language is Java...
+
+  chat-b: Which programming language do I prefer?
+    sent system    (tutor prompt)
+    sent user      Which programming language do I prefer?
+  tutor: You haven't told me which programming language you prefer yet in our conversation! Since I...
+
+  chat-a: Which programming language do I prefer?
+    sent system    (tutor prompt)
+    sent user      My preferred language is JavaScript.
+    sent assistant Got it! JavaScript is a fantastic language to learn. Since your preferred language is Java...
+    sent user      Which programming language do I prefer?
+  tutor: You prefer JavaScript!
